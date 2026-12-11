@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: modal-react
+description: Modal in a client-only React app; checks for a native dialog over a hand-built overlay, in the project's Prettier style.
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh

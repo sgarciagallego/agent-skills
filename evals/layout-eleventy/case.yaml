@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: layout-eleventy
+description: Base layout in an Eleventy site with no framework; checks skip link, landmarks, language and current-page state.
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh

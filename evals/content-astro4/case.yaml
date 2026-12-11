@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: content-astro4
+description: Content collections in a project pinned to Astro 4; checks the code uses the installed major's API rather than Astro 5's.
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh
