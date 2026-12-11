@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: newsletter-astro
+description: Form in an Astro project; checks the framework is followed and the form works without JavaScript.
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh
