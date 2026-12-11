@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: scroll-svelte
+description: Scroll-in animation in SvelteKit; checks reduced motion, content visible without JavaScript, and CSS before a script or animation library.
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh
