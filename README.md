@@ -1,25 +1,31 @@
 # novicizer
 
-Agent skills for writing web code, for any AI coding assistant that can install skills. They have no style of their own: they follow each project's conventions and the framework's current documentation, and hold the result to a few outcomes that any project should meet.
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec-black.svg)](https://agentskills.io/specification)
+[![Agent Plugins 1.0](https://img.shields.io/badge/Agent%20Plugins-1.0-black.svg)](https://github.com/agentplugins/agent-plugins-spec)
 
-- The project decides how code looks. Before writing anything, the assistant reads the project's instructions (`AGENTS.md`, `CLAUDE.md`), package manager, scripts, formatter and linter config, editor settings and nearby code, and matches them.
-- Docs come from the source, AI-ready first. When a task depends on how a framework works, the assistant reads the docs for the installed version. It tries docs bundled in the package first, then `llms.txt`, Markdown doc pages and official MCP servers, and only then the normal documentation.
-- Code follows the [Rule of Least Power](https://www.w3.org/2001/tag/doc/leastPower.html) from the W3C TAG. HTML comes before CSS, CSS before JavaScript, and build time before server before client. Links and forms work before JavaScript loads.
-- Results are accessible, lightweight and secure by default. That means current WCAG at level AA, platform features checked against Baseline, as little as possible shipped to the browser, and secrets kept on the server. Values such as WCAG criteria and Core Web Vitals thresholds are looked up at their source each time, not stored in the skills.
+Agent skills that help AI coding assistants write web code the way your project already does it, with accessible and lightweight results. They work in any assistant that can install skills, including Claude Code, Codex, GitHub Copilot and Cursor.
 
-## Skills
+The skills have no coding style of their own. They take the style from your project and the approach from the framework's current docs. What they add is a short list of outcomes, set out in Features.
 
-There are three skills, one per kind of task:
+## ✨ Features
 
-| Skill | For |
+- Your project sets the style. Before writing anything, the assistant reads your instructions (`AGENTS.md`, `CLAUDE.md`), package manager, scripts, formatter and linter config, editor settings and nearby code, and matches them.
+- The assistant reads the docs for the version you have installed, starting with docs written for AI tools. It tries docs bundled in the package first, then `llms.txt`, Markdown doc pages and official MCP servers, and only then the normal documentation.
+- Code follows the W3C TAG's [Rule of Least Power](https://www.w3.org/2001/tag/doc/leastPower.html): HTML before CSS before JavaScript, and build time before server before client. Links and forms work before JavaScript loads.
+- Results meet current WCAG at level AA, use platform features checked against Baseline, ship as little as possible to the browser and keep secrets on the server. Values such as WCAG criteria and Core Web Vitals thresholds are looked up at the source each time, not stored in the skills.
+
+## 🧰 Skills
+
+The repo has three skills, one for each kind of task:
+
+| Skill | Use it for |
 |---|---|
-| `novicizer-prod` | Production code, client work and take-home tests |
-| `novicizer-demo` | Teaching code: sample apps, tutorial companions, talk and video demos. Adds explanatory comments, pinned versions, a test per claim and a "Where to look" README |
-| `novicizer-review` | A read-only review, reported as `file:line` findings for you to pick from |
+| [`novicizer-prod`](skills/novicizer-prod/SKILL.md) | Production code, client work and take-home tests |
+| [`novicizer-demo`](skills/novicizer-demo/SKILL.md) | Teaching code: sample apps, tutorial companions, talk and video demos. Adds explanatory comments, pinned versions, a test per claim and a "Where to look" README |
+| [`novicizer-review`](skills/novicizer-review/SKILL.md) | A read-only review, reported as `file:line` findings for you to pick from |
 
-Assistants load a skill when a task matches its description, or when you ask for it by name.
-
-## Install
+## 📦 Installation
 
 ### Claude Code
 
@@ -28,51 +34,88 @@ claude plugin marketplace add sgarciagallego/novicizer
 claude plugin install novicizer@novicizer
 ```
 
-The skills are then `/novicizer:novicizer-prod`, `/novicizer:novicizer-demo` and `/novicizer:novicizer-review`. The plugin also adds a separate reviewer agent and the edit check, described in [The edit check](#the-edit-check).
+The plugin adds the three skills, a separate reviewer agent and the optional edit check.
 
-### Assistants that support Agent Plugins
+### Codex, GitHub Copilot, Cursor, Kiro and VS Code
 
-Codex, GitHub Copilot, Cursor, Kiro and VS Code read the [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) `plugin.json` at the root of this repo. Install the repo as a plugin the way your assistant's docs describe, and you get the three skills.
+These assistants support [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) and read the `plugin.json` at the root of this repo. Install the repo as a plugin the way your assistant's docs describe.
 
-### Any assistant that supports Agent Skills
+### Any other assistant that supports Agent Skills
 
 ```bash
 npx skills add sgarciagallego/novicizer
 ```
 
-Or copy the folders in `skills/` into your assistant's skills folder (often `.agents/skills/`, or `.claude/skills/` for Claude Code). Each skill folder is self-contained.
+You can also copy the folders in `skills/` into your assistant's skills folder, usually `.agents/skills/`. Each skill folder is self-contained.
 
-## What works where
+## 🚀 Usage
 
-Skills work in every assistant. The reviewer agent and the edit check need features that only the Claude Code plugin has so far:
+Assistants load a skill on their own when a task matches its description, so you can ask in your own words:
 
-| Feature | Claude Code plugin | Other assistants |
+```text
+Add an FAQ section to the home page where each answer expands when you click its question.
+Build a small demo app for my post on view transitions.
+Review src/components/ProductCard.tsx before I open a PR.
+```
+
+To call a skill by name in Claude Code, use `/novicizer:novicizer-prod`, `/novicizer:novicizer-demo` or `/novicizer:novicizer-review`. Other assistants use the skill's name on its own.
+
+## 🧩 Compatibility
+
+The skills work everywhere. The reviewer agent and the edit check rely on features only the Claude Code plugin has so far:
+
+| Feature | Claude Code | Other assistants |
 |---|---|---|
-| The three skills | Yes | Yes |
-| Reviewer agent | Yes (`novicizer:reviewer`) | The review skill uses a read-only subagent if your assistant has one, and reviews in the main session otherwise |
-| Edit check | Yes | No: the skills run the project's checks at the end of each task instead |
+| The three skills | ✅ | ✅ |
+| Reviewer agent | ✅ `novicizer:reviewer` | The review skill uses a read-only subagent if your assistant has one, or reviews in the main session |
+| Edit check | ✅ | ❌ The skills run the project's checks at the end of each task instead |
 
-## The edit check
+## 🔍 The edit check
 
-In Claude Code, the plugin can run a project's own format or lint command after every file the assistant edits, and pass any failures back to it to fix. It is off by default. The assistant asks before turning it on for a project, and the setting is stored in `~/.config/novicizer/projects.json` (or under `$XDG_CONFIG_HOME`), never in the repo, so a cloned project can't make your machine run its commands.
+In Claude Code, the plugin can run your project's format or lint command after each file the assistant edits. Any failures go back to the assistant to fix. It is off by default, and the assistant asks before turning it on for a project.
+
+The setting is stored in `~/.config/novicizer/projects.json` (or under `$XDG_CONFIG_HOME`), never in the repo, so a cloned project can't make your machine run its commands. To see or change it from a clone of this repo:
 
 ```bash
 node skills/novicizer-prod/scripts/edit-check.mjs list
 node skills/novicizer-prod/scripts/edit-check.mjs unset /path/to/project
 ```
 
-Run it with `--help` for every command. It needs Node.js.
+Run the script with `--help` for every command. It needs Node.js.
 
-## Development
+## 🗂️ Repository structure
 
-The shared instructions live in `core/`. Each skill gets its own copy, because installers copy a single skill folder and nothing outside it.
+Shared files live in `core/`, and the build script copies them into each skill:
 
-1. Edit files in `core/references/` or `core/scripts/`, or a skill's own `SKILL.md`. Don't edit the copies in `skills/*/references/` or `skills/*/scripts/`; each starts with a note saying so.
-2. Run `node scripts/build.mjs` to copy the changes into every skill and check the skills against the [Agent Skills specification](https://agentskills.io/specification) and `plugin.json` against Agent Plugins 1.0.
+```text
+core/             Shared references and scripts (edit these)
+skills/           The three skills, each with its own copy of what it needs
+agents/           Reviewer agent (Claude Code)
+hooks/            Edit check and session note (Claude Code)
+evals/            Eval cases for claude plugin eval
+scripts/          Build script that copies core/ into each skill and validates it
+plugin.json       Agent Plugins manifest
+.claude-plugin/   Claude Code plugin manifest and marketplace
+```
+
+## 🛠️ Development
+
+Installers copy a single skill folder and nothing outside it, so every skill gets its own copy of the shared files in `core/`.
+
+1. Edit `core/references/`, `core/scripts/` or a skill's own `SKILL.md`. Don't edit the copies in `skills/*/references/` or `skills/*/scripts/`; each one starts with a note saying so.
+2. Run `node scripts/build.mjs`. It copies the changes into every skill, then checks the skills against the [Agent Skills specification](https://agentskills.io/specification) and `plugin.json` against Agent Plugins 1.0.
 3. Run `node scripts/build.mjs --check` before committing. It changes nothing and fails if a copy is out of date or a skill is invalid.
 
-Which reference files each skill gets is set at the top of `scripts/build.mjs`.
+The list of reference files each skill gets is at the top of `scripts/build.mjs`.
 
-## Licence
+## 🧪 Evals
 
-[MIT](LICENSE)
+The cases in `evals/` run each task with and without the plugin and score both. Running them needs Claude Code:
+
+```bash
+claude plugin eval . --allow-tools Write Edit WebFetch --scaffold --no-publish
+```
+
+## 📄 Licence
+
+[MIT](LICENSE) © Sergio Garcia Gallego
