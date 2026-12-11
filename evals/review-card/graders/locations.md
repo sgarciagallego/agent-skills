@@ -1,4 +1,5 @@
 ---
 type: regex
-pattern: "ProductCard\\.tsx:\\d+"
+pattern: "(ProductCard\\.tsx)?:\\d+|\\blines? \\d+"
+flags: i
 ---
