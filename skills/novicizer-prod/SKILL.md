@@ -11,7 +11,7 @@ Code that ships. The project decides how the code looks; this skill decides how 
 
 ## Workflow
 
-- [ ] 1. **Discover.** Read the project's instructions (nearest `AGENTS.md` or `CLAUDE.md`), `package.json` (package manager from the lockfile, scripts, framework version), formatter and linter config, `.editorconfig`, `tsconfig`, and two or three files like the one you're writing. Do this in one pass, alongside opening the files the task touches. For a brand-new project, follow `references/scaffold.md` instead.
+- [ ] 1. **Discover.** Read the project's instructions (nearest `AGENTS.md` or `CLAUDE.md`), `package.json` or its equivalent, such as `deno.json` (package manager from the lockfile, scripts or tasks, framework version), formatter and linter config, `.editorconfig`, `tsconfig`, and two or three files like the one you're writing. Do this in one pass, alongside opening the files the task touches. Config is per folder: look in the changed file's own folder and every parent up to the repo root (in a monorepo, the package's own formatter config and scripts), and the nearest file wins. For a brand-new project, follow `references/scaffold.md` instead.
 - [ ] 2. **Research, only if needed.** If the task depends on how a framework or library works (routing, rendering, data loading, images, config, its APIs) and you aren't sure of the installed version's API, follow `references/research.md`. Skip it for plain HTML, CSS and TypeScript.
 - [ ] 3. **Build.** Apply the rules below. For a new page, layout, form or interactive component, also check the patterns table in `references/build.md`.
 - [ ] 4. **Verify.** Run the project's format, lint, type-check and test scripts. If one fails, fix it and run it again. Say which couldn't run.
@@ -25,7 +25,7 @@ Code that ships. The project decides how the code looks; this skill decides how 
 4. Patterns in the surrounding code.
 5. This skill's outcomes, except that accessibility and needless client JavaScript are not negotiable: keep the project's style but meet the outcome, and say so.
 
-When the config and the existing code disagree (for example, Prettier says no semicolons but the files have them), new code follows the config, untouched code stays as it is, and you tell the user about the mismatch.
+When the nearest config and the existing code disagree (for example, Prettier says no semicolons but the files have them), new code follows the config, untouched code stays as it is, and you tell the user about the mismatch.
 
 ## Outcomes
 
