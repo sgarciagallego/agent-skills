@@ -1,6 +1,6 @@
 ---
 name: novicizer-demo
-description: Build teaching and demo code (sample apps, tutorial or blog companions, talk and video demos) that readers can follow and reproduce, using the project's conventions, the framework's current docs and the same HTML-first, accessible, lightweight approach as production code. Use when code accompanies a post, tutorial, talk or video, or the repo exists to show how something works, even if the user only says "demo" or "example". Not for production code (use novicizer-prod) or reviews (use novicizer-review).
+description: Build teaching and demo code (sample apps, tutorial or blog companions, talk and video demos) that readers can follow and reproduce, using the project's conventions, the framework's current docs and the same HTML-first, accessible, lightweight approach as production code. Use when code accompanies a post, tutorial, talk or video, or the repo exists to show how something works, even if the user only says "demo" or "example". Not for production code (use novicizer-prod) or code reviews.
 license: MIT
 compatibility: Needs network access to read framework docs. The optional edit check needs Node.js and an assistant that runs novicizer's hooks (Claude Code).
 ---

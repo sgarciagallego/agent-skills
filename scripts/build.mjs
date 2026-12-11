@@ -35,7 +35,6 @@ const check = args.includes('--check');
 const REFERENCES = {
 	'novicizer-prod': ['principles', 'discover', 'research', 'build', 'scaffold'],
 	'novicizer-demo': ['principles', 'discover', 'research', 'build', 'scaffold'],
-	'novicizer-review': ['principles', 'discover', 'research', 'build', 'review'],
 };
 
 const MARKER = 'Generated from core/';

@@ -125,7 +125,7 @@ switch (action) {
 
 			process.stdout.write(
 				[
-					'The novicizer plugin is installed. For web code, use the novicizer-prod skill (novicizer-demo for teaching code, novicizer-review for reviews).',
+					'The novicizer plugin is installed. For web code, use the novicizer-prod skill (novicizer-demo for teaching code).',
 					root
 						? `The novicizer edit check is on for ${root}: \`${projects[root]}\` runs after each edit.`
 						: 'The novicizer edit check is off for this project.',

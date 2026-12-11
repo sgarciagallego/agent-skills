@@ -17,13 +17,12 @@ The skills have no coding style of their own. They take the style from your proj
 
 ## 🧰 Skills
 
-The repo has three skills, one for each kind of task:
+The repo has two skills, one for each kind of task:
 
 | Skill | Use it for |
 |---|---|
 | [`novicizer-prod`](skills/novicizer-prod/SKILL.md) | Production code, client work and take-home tests |
 | [`novicizer-demo`](skills/novicizer-demo/SKILL.md) | Teaching code: sample apps, tutorial companions, talk and video demos. Adds explanatory comments, pinned versions, a test per claim and a "Where to look" README |
-| [`novicizer-review`](skills/novicizer-review/SKILL.md) | A read-only review, reported as `file:line` findings for you to pick from |
 
 ## 📦 Installation
 
@@ -34,7 +33,7 @@ claude plugin marketplace add sgarciagallego/novicizer
 claude plugin install novicizer@novicizer
 ```
 
-The plugin adds the three skills, a separate reviewer agent and the optional edit check.
+The plugin adds the two skills and the optional edit check.
 
 ### Codex, GitHub Copilot, Cursor, Kiro and VS Code
 
@@ -55,19 +54,18 @@ Assistants load a skill on their own when a task matches its description, so you
 ```text
 Add an FAQ section to the home page where each answer expands when you click its question.
 Build a small demo app for my post on view transitions.
-Review src/components/ProductCard.tsx before I open a PR.
+Add a newsletter signup to the footer that posts to our existing endpoint.
 ```
 
-To call a skill by name in Claude Code, use `/novicizer:novicizer-prod`, `/novicizer:novicizer-demo` or `/novicizer:novicizer-review`. Other assistants use the skill's name on its own.
+To call a skill by name in Claude Code, use `/novicizer:novicizer-prod` or `/novicizer:novicizer-demo`. Other assistants use the skill's name on its own.
 
 ## 🧩 Compatibility
 
-The skills work everywhere. The reviewer agent and the edit check rely on features only the Claude Code plugin has so far:
+The skills work everywhere. The edit check relies on hooks, which only the Claude Code plugin has so far:
 
 | Feature | Claude Code | Other assistants |
 |---|---|---|
-| The three skills | ✅ | ✅ |
-| Reviewer agent | ✅ `novicizer:reviewer` | The review skill uses a read-only subagent if your assistant has one, or reviews in the main session |
+| Both skills | ✅ | ✅ |
 | Edit check | ✅ | ❌ The skills run the project's checks at the end of each task instead |
 
 ## 🔍 The edit check
@@ -89,8 +87,7 @@ Shared files live in `core/`, and the build script copies them into each skill:
 
 ```text
 core/             Shared references and scripts (edit these)
-skills/           The three skills, each with its own copy of what it needs
-agents/           Reviewer agent (Claude Code)
+skills/           The two skills, each with its own copy of what it needs
 hooks/            Edit check and session note (Claude Code)
 evals/            Eval cases for claude plugin eval
 scripts/          Build script that copies core/ into each skill and validates it
