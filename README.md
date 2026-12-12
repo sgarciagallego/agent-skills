@@ -38,10 +38,18 @@ The plugin adds the two skills and the optional edit check.
 ### GitHub Copilot CLI
 
 ```bash
-copilot plugin install sgarciagallego/novicizer
+copilot plugin marketplace add sgarciagallego/novicizer
+copilot plugin install novicizer@novicizer
 ```
 
-### Codex, Grok Build (formerly Cursor), Kiro and VS Code
+### Codex CLI
+
+```bash
+codex plugin marketplace add sgarciagallego/novicizer
+codex plugin add novicizer@novicizer
+```
+
+### Grok Build (formerly Cursor), Kiro and VS Code
 
 These assistants support [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) and read the `plugin.json` at the root of this repo. Install the repo as a plugin the way your assistant's docs describe.
 
