@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.4.0](https://github.com/sgarciagallego/novicizer/compare/v0.3.0...v0.4.0) (2026-12-12)
+
+
+### Features
+
+* `novicizer-prod` now prefers the native `popover` attribute over a scripted dropdown, note or menu ([c337a49](https://github.com/sgarciagallego/novicizer/commit/c337a4995d3110fa410a4aa9bcf30a49eaeebf7e)).
+* `novicizer-prod` uses the project's package manager in every command it runs or suggests, including its final report.
+* `novicizer-prod` names any mismatch between the formatter config and the existing code in its report.
+* `novicizer-prod` checks that animation respects `prefers-reduced-motion`.
+* The build reference covers fonts (system or self-hosted with `font-display`, preloading only what the first view uses) and the main image in the first view (eager, `fetchpriority="high"`, set dimensions).
+
+
+### Documentation
+
+* "Who it's for" is now two bulleted lists: who it's for and who it isn't for.
+
+
+### Tests
+
+* Three eval cases: a hero image and custom font on a static site, a new page on a static site, and a new helper in a project that tests its helpers.
+
 ## [0.3.0](https://github.com/sgarciagallego/novicizer/compare/v0.2.0...v0.3.0) (2026-12-12)
 
 
