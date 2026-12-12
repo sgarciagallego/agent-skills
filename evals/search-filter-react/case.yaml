@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: search-filter-react
+description: Neutral. Live search in a client-only React app, a task that genuinely needs client JavaScript; checks it filters as you type without extra dependencies.
+tags: [prod, neutral]
+context:
+  scaffold_script: scaffold.sh
