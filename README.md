@@ -4,7 +4,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec-black.svg)](https://agentskills.io/specification)
 [![Agent Plugins 1.0](https://img.shields.io/badge/Agent%20Plugins-1.0-black.svg)](https://github.com/agentplugins/agent-plugins-spec)
 
-Agent skills that help AI coding assistants write web code the way your project already does it, with accessible and lightweight results. They work in any assistant that can install skills, including Claude Code, Codex, GitHub Copilot and Cursor.
+Agent skills that help AI coding assistants write web code the way your project already does it, with accessible and lightweight results. They work in any assistant that can install skills, including Claude Code, Codex, GitHub Copilot and Grok Build (formerly Cursor).
 
 The skills have no coding style of their own. They take the style from your project and the approach from the framework's current docs. What they add is a short list of outcomes, set out in Features.
 
