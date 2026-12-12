@@ -35,7 +35,13 @@ claude plugin install novicizer@novicizer
 
 The plugin adds the two skills and the optional edit check.
 
-### Codex, GitHub Copilot, Cursor, Kiro and VS Code
+### GitHub Copilot CLI
+
+```bash
+copilot plugin install sgarciagallego/novicizer
+```
+
+### Codex, Grok Build (formerly Cursor), Kiro and VS Code
 
 These assistants support [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) and read the `plugin.json` at the root of this repo. Install the repo as a plugin the way your assistant's docs describe.
 
@@ -93,7 +99,6 @@ evals/            Eval cases for claude plugin eval
 scripts/          Build script that copies core/ into each skill and validates it
 plugin.json       Agent Plugins manifest
 .claude-plugin/   Claude Code plugin manifest and marketplace
-.github/plugin/   GitHub Copilot marketplace
 .agents/plugins/  Codex marketplace
 ```
 
