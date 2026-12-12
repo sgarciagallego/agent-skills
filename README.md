@@ -15,6 +15,14 @@ The skills have no coding style of their own. They take the style from your proj
 - Code follows the W3C TAG's [Rule of Least Power](https://www.w3.org/2001/tag/doc/leastPower.html): HTML before CSS before JavaScript, and build time before server before client. Links and forms work before JavaScript loads.
 - Results meet current WCAG at level AA, use platform features checked against Baseline, ship as little as possible to the browser and keep secrets on the server. Values such as WCAG criteria and Core Web Vitals thresholds are looked up at the source each time, not stored in the skills.
 
+## 🎯 Who it's for
+
+The skills are for you if you build websites or web apps with an AI coding assistant. They steer it towards accessible, lightweight code that matches your project. They help most where assistants often go wrong, such as modals, popovers, forms and layouts. Projects that sit in a monorepo, or whose formatter config disagrees with the code, benefit too. In the [evals](#-evals), those tasks scored 0 to 67% without the skills and 75 to 100% with them.
+
+If you don't write front-end code, expect little difference. Unit tests and small bug fixes scored the same with and without the skills. Tasks often take a few more turns as well, which cost between 5% and 75% more in the evals. If your assistant already gets these patterns right in your projects, that extra spend may not be worth it.
+
+The skills are a poor fit if your team prefers JavaScript-driven components where plain HTML would do. They follow your project's style and keep using any component library you already have. However, they treat accessibility and unnecessary client JavaScript as non-negotiable.
+
 ## 🧰 Skills
 
 The repo has two skills, one for each kind of task:
