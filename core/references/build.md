@@ -39,6 +39,8 @@ Reach for the platform's own building blocks first, then check each one's Baseli
 | Styling based on content or state | Relational and state selectors |
 | Entrance, scroll or page-change animation | CSS transitions, view transitions or scroll-driven animation, respecting reduced motion |
 | Lazy images or embeds | Native lazy loading, with dimensions set to avoid layout shift |
+| Main image in the first view | Loaded eagerly with `fetchpriority="high"` and set dimensions, through the framework's image component if it has one |
+| Fonts | System fonts, or self-hosted fonts with a `font-display` value, preloading only what the first view uses |
 | Navigation | Links, not click handlers |
 
 For interactive patterns that HTML doesn't cover, follow the ARIA Authoring Practices Guide pattern exactly, including keyboard behaviour.

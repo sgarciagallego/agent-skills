@@ -30,7 +30,7 @@ When the nearest config and the existing code disagree (for example, Prettier sa
 ## Outcomes
 
 - **Least power** ([W3C TAG](https://www.w3.org/2001/tag/doc/leastPower.html)): HTML, then CSS, then JavaScript. Build time, then server, then client. Links and forms work before JavaScript loads; JavaScript only enhances them. Ship client code only for the part that needs the browser.
-- **Platform first:** a native element already has its role and keyboard support, so don't rebuild it with JavaScript or repeat it with ARIA (`<details>` over a scripted accordion, `<dialog>` over a `div` overlay, `<a href>` over a click handler, built-in form validation over a script). Check newer features' Baseline status and add a fallback when they aren't widely available.
+- **Platform first:** a native element already has its role and keyboard support, so don't rebuild it with JavaScript or repeat it with ARIA (`<details>` over a scripted accordion, `<dialog>` over a `div` overlay, the `popover` attribute over a scripted dropdown, note or menu, `<a href>` over a click handler, built-in form validation over a script). Check newer features' Baseline status and add a fallback when they aren't widely available.
 - **Accessible:** current WCAG at AA. Look up criteria rather than relying on memory, and use the [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) for patterns HTML doesn't cover.
 - **Lightweight:** the platform or a few lines beat a dependency (`Intl` over a formatting library, for example). Import from the defining module, not a barrel file.
 - **Secure:** secrets stay on the server, validate on the server, use the framework's documented way to expose public config.
@@ -40,7 +40,9 @@ When the nearest config and the existing code disagree (for example, Prettier sa
 - A layout or page with repeated navigation needs a skip link as its first focusable element, pointing at the `<main>` element's `id`.
 - Visible focus styles, labels tied to every input, errors as text tied to the field, and adequate target size.
 - The current page's nav link has `aria-current="page"`.
-- New code follows the formatter config even when nearby files don't.
+- New code follows the formatter config even when nearby files don't, and the report names the mismatch.
+- Every command you run or suggest, including in the final report, uses the project's package manager, not a default `npm`.
+- Animation in CSS or JavaScript respects `prefers-reduced-motion`.
 
 ## Prod mode
 
