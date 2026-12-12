@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: about-page-static
+description: New page on a static site; checks the page basics new pages often miss (lang, unique title, current nav link).
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh

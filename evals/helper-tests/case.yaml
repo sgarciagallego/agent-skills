@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: helper-tests
+description: New helper in a project that tests its helpers; checks tests are added for the new code in the existing style without being asked.
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh
