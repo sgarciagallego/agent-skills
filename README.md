@@ -93,6 +93,8 @@ evals/            Eval cases for claude plugin eval
 scripts/          Build script that copies core/ into each skill and validates it
 plugin.json       Agent Plugins manifest
 .claude-plugin/   Claude Code plugin manifest and marketplace
+.github/plugin/   GitHub Copilot marketplace
+.agents/plugins/  Codex marketplace
 ```
 
 ## 🛠️ Development
