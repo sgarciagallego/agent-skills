@@ -48,12 +48,16 @@ claude plugin install novicizer@novicizer
 
 The plugin adds the two skills and the optional edit check.
 
-### GitHub Copilot CLI
+### GitHub Copilot
+
+In the Copilot CLI:
 
 ```bash
 copilot plugin marketplace add sgarciagallego/novicizer
 copilot plugin install novicizer@novicizer
 ```
+
+In VS Code, install the plugin from source with `https://github.com/sgarciagallego/novicizer`.
 
 ### Codex CLI
 
@@ -62,7 +66,7 @@ codex plugin marketplace add sgarciagallego/novicizer
 codex plugin add novicizer@novicizer
 ```
 
-### Grok Build (formerly Cursor), Kiro and VS Code
+### Grok Build (formerly Cursor) and Kiro
 
 These assistants support [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) and read the `plugin.json` at the root of this repo. Install the repo as a plugin the way your assistant's docs describe.
 
