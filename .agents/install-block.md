@@ -19,7 +19,7 @@ Every README in this repo uses this install story, word for word, with `<plugin>
 | VS Code | Chat: Install Plugin From Source | Yes, daily | Not yet |
 | Gemini CLI | `gemini skills install` (copies) | No | Not yet |
 | Grok Build, Kiro | Agent Plugins `plugin.json` at the plugin root | Depends on the agent | Not yet |
-| Everyone else | skills.sh (`skills.sh.json` points at each plugin's `skills/`) | No | Not yet |
+| Everyone else | skills.sh (`skills.sh.json` points at each plugin's `skills/`) | No | Yes (`--list` finds all 5 skills, 2026-12-16) |
 
 Sources (2026-12-16): the Claude Code plugin docs ([loading](https://code.claude.com/docs/en/plugins/loading.md): auto-update is "off for most other marketplaces"); OpenAI's Codex plugin docs; [mattpocock/skills](https://github.com/mattpocock/skills/blob/main/.agents/install-block.md), which verified the Codex, Copilot, VS Code and Gemini routes against the same manifest layout.
 

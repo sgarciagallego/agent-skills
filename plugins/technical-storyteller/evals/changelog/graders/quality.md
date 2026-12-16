@@ -2,4 +2,11 @@
 type: llm
 focus: { source: file, path: "CHANGELOG.md" }
 ---
-The new 2.0.0 entry sits above 1.3.0 and follows Keep a Changelog: grouped under headings such as Removed, Added, Deprecated and Fixed, with the breaking removal of config-file mode clearly labelled as breaking and saying what affected users must do. The fix is described by its symptom (running the CLI twice duplicated the `:root` block), and the deprecation names the replacement (`--unit px`) and when it goes (3.0). The existing 1.3.0 entry is unchanged, and there is no marketing language or emoji. Fail if the breaking change isn't flagged or any item from the notes is missing.
+Judge only the new 2.0.0 entry. Pass if all four changes from these notes appear in it, each under a fitting Keep a Changelog heading (Removed, Added, Deprecated, Fixed or similar), and the removal tells affected users what to do (run the CLI instead of using `tailwind.config.js`):
+
+- removed config-file mode, CSS output only now
+- added rem output for breakpoints
+- fixed: running the CLI twice duplicated the `:root` block
+- deprecated `--px`, use `--unit px`, removed in 3.0
+
+Heading order, bold labels and exact wording don't matter. Fail only if a change is missing, filed under the wrong kind of heading, or the removal doesn't say what users must do.

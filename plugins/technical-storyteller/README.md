@@ -188,18 +188,18 @@ The cases in `evals/` run each task with and without the plugin and score both. 
 claude plugin eval . --allow-tools Write Edit --scaffold --no-publish
 ```
 
-The first run (2026-12-16, Claude Code, three runs per arm, $4.26) put the plugin ahead on average (mean Δ +0.17):
+The first run (2026-12-16, Claude Code, three runs per arm, $4.26) put the plugin ahead on average. The changelog and STAR rows come from a re-run the same day, after their graders were recalibrated ($1.61):
 
 | Case | With | Without | Δ |
 |---|---|---|---|
 | Doesn't invent facts for a personal post | 0.67 | 0.00 | +0.67 |
-| Changelog in Keep a Changelog shape | 0.67 | 0.50 | +0.17 |
+| Changelog in Keep a Changelog shape | 1.00 | 1.00 | 0.00 |
 | Follows a project voice profile | 1.00 | 0.83 | +0.17 |
 | Reviews an AI-written paragraph | 1.00 | 1.00 | 0.00 |
 | Stays out of a coding question | 1.00 | 1.00 | 0.00 |
-| STAR interview answer | 0.50 | 0.50 | 0.00 |
+| STAR interview answer | 0.92 | 0.92 | 0.00 |
 
-The STAR and changelog quality graders failed drafts that looked correct in both arms, so they still need calibrating. The review case already scores full marks without the plugin, so it needs a harder paragraph to show a difference.
+The first changelog and STAR graders asked one judge to check everything at once, and it failed drafts that were correct. Now the checks that can be exact are regex graders (version heading, breaking change flagged, old entry untouched, no links, no not-X-but-Y), and the judge answers one narrow question. With fair graders, the model writes both pieces well without the plugin, so these two cases show no difference. The review case also scores full marks without the plugin, so it needs a harder paragraph to show one.
 
 ## 🙏 Credits
 
