@@ -16,5 +16,6 @@
 		"ai-detection",
 		"humanize",
 		"templates"
-	]
+	],
+	"icon": "./assets/icon.png"
 }

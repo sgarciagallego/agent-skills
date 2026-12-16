@@ -15,5 +15,6 @@
 		"performance",
 		"rule-of-least-power",
 		"progressive-enhancement"
-	]
+	],
+	"icon": "./assets/icon.png"
 }

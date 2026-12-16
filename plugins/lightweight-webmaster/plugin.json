@@ -16,5 +16,13 @@
 		"performance",
 		"rule-of-least-power",
 		"progressive-enhancement"
-	]
+	],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"composerIcon": "./assets/icon.png",
+				"logo": "./assets/icon.png"
+			}
+		}
+	}
 }
