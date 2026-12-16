@@ -6,8 +6,8 @@
 		"name": "Sergio Garcia Gallego",
 		"url": "https://novicist.com"
 	},
-	"homepage": "https://github.com/sgarciagallego/novicizer",
-	"repository": "https://github.com/sgarciagallego/novicizer",
+	"homepage": "https://github.com/sgarciagallego/agent-skills/tree/main/plugins/novicizer",
+	"repository": "https://github.com/sgarciagallego/agent-skills",
 	"license": "MIT",
 	"keywords": [
 		"web",

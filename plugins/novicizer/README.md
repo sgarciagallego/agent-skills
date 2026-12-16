@@ -42,8 +42,8 @@ The repo has two skills, one for each kind of task:
 ### Claude Code
 
 ```bash
-claude plugin marketplace add sgarciagallego/novicizer
-claude plugin install novicizer@novicizer
+claude plugin marketplace add sgarciagallego/agent-skills
+claude plugin install novicizer@novicist
 ```
 
 The plugin adds the two skills and the optional edit check.
@@ -53,27 +53,27 @@ The plugin adds the two skills and the optional edit check.
 In the Copilot CLI:
 
 ```bash
-copilot plugin marketplace add sgarciagallego/novicizer
-copilot plugin install novicizer@novicizer
+copilot plugin marketplace add sgarciagallego/agent-skills
+copilot plugin install novicizer@novicist
 ```
 
-In VS Code, install the plugin from source with `https://github.com/sgarciagallego/novicizer`.
+In VS Code, install the plugin from source with `https://github.com/sgarciagallego/agent-skills`, from the `plugins/novicizer` folder.
 
 ### Codex CLI
 
 ```bash
-codex plugin marketplace add sgarciagallego/novicizer
-codex plugin add novicizer@novicizer
+codex plugin marketplace add sgarciagallego/agent-skills
+codex plugin add novicizer@novicist
 ```
 
 ### Grok Build (formerly Cursor) and Kiro
 
-These assistants support [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) and read the `plugin.json` at the root of this repo. Install the repo as a plugin the way your assistant's docs describe.
+These assistants support [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) and read the `plugin.json` at the root of this plugin's folder. Install `plugins/novicizer` from the repo as a plugin the way your assistant's docs describe.
 
 ### Any other assistant that supports Agent Skills
 
 ```bash
-npx skills add sgarciagallego/novicizer
+npx skills add sgarciagallego/agent-skills --skill novicizer-prod --skill novicizer-demo
 ```
 
 You can also copy the folders in `skills/` into your assistant's skills folder, usually `.agents/skills/`. Each skill folder is self-contained.
@@ -114,7 +114,7 @@ Run the script with `--help` for every command. It needs Node.js.
 
 ## 🗂️ Repository structure
 
-Shared files live in `core/`, and the build script copies them into each skill:
+novicizer lives in `plugins/novicizer` of the [agent-skills](https://github.com/sgarciagallego/agent-skills) repo, which holds the marketplaces for every assistant. Shared files live in `core/`, and the build script copies them into each skill:
 
 ```text
 core/             Shared references and scripts (edit these)
@@ -123,8 +123,7 @@ hooks/            Edit check and session note (Claude Code)
 evals/            Eval cases for claude plugin eval
 scripts/          Build script that copies core/ into each skill and validates it
 plugin.json       Agent Plugins manifest
-.claude-plugin/   Claude Code plugin manifest and marketplace
-.agents/plugins/  Codex marketplace
+.claude-plugin/   Claude Code plugin manifest
 ```
 
 ## 🛠️ Development
@@ -132,14 +131,14 @@ plugin.json       Agent Plugins manifest
 Installers copy a single skill folder and nothing outside it, so every skill gets its own copy of the shared files in `core/`.
 
 1. Edit `core/references/`, `core/scripts/` or a skill's own `SKILL.md`. Don't edit the copies in `skills/*/references/` or `skills/*/scripts/`; each one starts with a note saying so.
-2. Run `node scripts/build.mjs`. It copies the changes into every skill, then checks the skills against the [Agent Skills specification](https://agentskills.io/specification) and `plugin.json` against Agent Plugins 1.0.
+2. Run `node scripts/build.mjs` from `plugins/novicizer`. It copies the changes into every skill, then checks the skills against the [Agent Skills specification](https://agentskills.io/specification) and `plugin.json` against Agent Plugins 1.0.
 3. Run `node scripts/build.mjs --check` before committing. It changes nothing and fails if a copy is out of date or a skill is invalid.
 
 The list of reference files each skill gets is at the top of `scripts/build.mjs`.
 
 ## 🧪 Evals
 
-The cases in `evals/` run each task with and without the plugin and score both. Running them needs Claude Code:
+The cases in `evals/` run each task with and without the plugin and score both. Running them needs Claude Code. From `plugins/novicizer`:
 
 ```bash
 claude plugin eval . --allow-tools Write Edit WebFetch --scaffold --no-publish

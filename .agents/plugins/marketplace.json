@@ -1,0 +1,32 @@
+{
+	"name": "novicist",
+	"interface": {
+		"displayName": "novicist"
+	},
+	"plugins": [
+		{
+			"name": "novicizer",
+			"source": {
+				"source": "local",
+				"path": "./plugins/novicizer"
+			},
+			"policy": {
+				"installation": "AVAILABLE",
+				"authentication": "ON_INSTALL"
+			},
+			"category": "Productivity"
+		},
+		{
+			"name": "technical-storyteller",
+			"source": {
+				"source": "local",
+				"path": "./plugins/technical-storyteller"
+			},
+			"policy": {
+				"installation": "AVAILABLE",
+				"authentication": "ON_INSTALL"
+			},
+			"category": "Productivity"
+		}
+	]
+}
