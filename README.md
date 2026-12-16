@@ -11,7 +11,7 @@ Agent skills and plugins by Sergio Garcia Gallego. They work in any assistant th
 | Plugin | What it does |
 |---|---|
 | [lightweight-webmaster](plugins/lightweight-webmaster) | Builds web code that follows each project's own conventions, the framework's current docs and the Rule of Least Power, with accessible and lightweight results |
-| [technical-storyteller](plugins/technical-storyteller) | Writes and reviews technical and professional writing that reads as human, not AI, in your own voice, with a best-practice template for each kind of piece |
+| [technical-storyteller](plugins/technical-storyteller) | Turns your outline, notes or summary into technical and professional writing that gets your message across, in your own voice, free of AI tells and shaped by a best-practice template |
 
 Each plugin's README covers what it's for, who it isn't for, and its eval results.
 

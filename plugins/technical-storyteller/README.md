@@ -4,12 +4,13 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec-black.svg)](https://agentskills.io/specification)
 [![Agent Plugins 1.1](https://img.shields.io/badge/Agent%20Plugins-1.1-black.svg)](https://github.com/agentplugins/agent-plugins-spec)
 
-Agent skills that help AI assistants write technical and professional pieces that read as human, not AI, and sound like you. They work in any assistant that can install skills, including Claude Code, Codex, GitHub Copilot and Grok Build (formerly Cursor).
+Agent skills that turn what you want to say (an outline, notes, an excerpt or a summary) into a finished technical or professional piece that gets your message across to the reader. The result sounds like you and reads as human, not AI. They work in any assistant that can install skills, including Claude Code, Codex, GitHub Copilot and Grok Build (formerly Cursor).
 
 The skills have no voice of their own. Your voice comes from a profile built from your own writing, and the structure of each piece comes from a recognised best-practice source. What the skills add is set out in Features.
 
 ## ✨ Features
 
+- **Your message, delivered.** You tell it what you want to say, and the assistant builds the piece around that. Every key point you give reaches the finished piece, in your order unless the reader needs something explained first. It explains terms your reader may not know, adds examples and steps where they help understanding, and checks that a reader could explain your point back after one read.
 - **No signs of AI writing.** Every draft is checked twice against a catalogue distilled from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) field guide and the [humanizer](https://github.com/blader/humanizer) plugin, sorted by model era: inflated significance, not-X-but-Y contrasts, forced triads, trailing "-ing" phrases, chatbot residue and more. It also lists the signs of human writing to keep, so real quirks don't get sanded off.
 - **The right template for the piece.** The assistant classifies what you're writing and loads a template built on a recognised source: [Diátaxis](https://diataxis.fr/) for tutorials and explainers, STAR for interview answers, UK careers guidance for CVs and cover letters, [Keep a Changelog](https://keepachangelog.com/) and SemVer, Nygard's ADRs, Google design docs and the Rust RFC template, [Make a README](https://www.makeareadme.com/), Google's CL-description guidance, Conventional Comments and Sessionize for talk abstracts.
 - **Your voice, not a generic one.** A voice profile records your openers, transitions, punctuation habits, sign-offs and the corrections you keep making, quoting your own writing. Each kind of piece gets a register: warm for blog posts, tight for case studies and CVs, spoken for interview answers, neutral for docs.
