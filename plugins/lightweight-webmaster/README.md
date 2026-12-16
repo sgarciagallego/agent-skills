@@ -41,44 +41,94 @@ The repo has two skills, one for each kind of task:
 
 ## 📦 Installation
 
-### Claude Code
+<!-- install:start: generated from .agents/install-block.md by scripts/install-block.mjs -->
+
+A plugin updates itself. skills.sh copies editable files into your project, and you update them by hand. Pick one per agent, or every skill shows up twice.
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```bash
 claude plugin marketplace add sgarciagallego/agent-skills
 claude plugin install lightweight-webmaster@novicist
 ```
 
-The plugin adds the two skills and the optional edit check.
+Third-party marketplaces don't update themselves by default. To turn it on once, open `/plugin`, go to **Marketplaces**, pick `novicist` and turn on auto-update. Or set it in `~/.claude/settings.json`:
 
-### GitHub Copilot
-
-In the Copilot CLI:
-
-```bash
-copilot plugin marketplace add sgarciagallego/agent-skills
-copilot plugin install lightweight-webmaster@novicist
+```json
+{
+  "extraKnownMarketplaces": {
+    "novicist": { "source": { "source": "github", "repo": "sgarciagallego/agent-skills" }, "autoUpdate": true }
+  }
+}
 ```
 
-In VS Code, install the plugin from source with `https://github.com/sgarciagallego/agent-skills`, from the `plugins/lightweight-webmaster` folder.
+</details>
 
-### Codex CLI
+<details>
+<summary><strong>Codex</strong></summary>
 
 ```bash
 codex plugin marketplace add sgarciagallego/agent-skills
 codex plugin add lightweight-webmaster@novicist
 ```
 
-### Grok Build (formerly Cursor) and Kiro
+Updates itself at startup.
 
-These assistants support [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) and read the `plugin.json` at the root of this plugin's folder. Install `plugins/lightweight-webmaster` from the repo as a plugin the way your assistant's docs describe.
+</details>
 
-### Any other assistant that supports Agent Skills
+<details>
+<summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
 
 ```bash
-npx skills add sgarciagallego/agent-skills --skill lightweight-webmaster-prod --skill lightweight-webmaster-demo
+copilot plugin marketplace add sgarciagallego/agent-skills
+copilot plugin install lightweight-webmaster@novicist
 ```
 
-You can also copy the folders in `skills/` into your assistant's skills folder, usually `.agents/skills/`. Each skill folder is self-contained.
+Then, once, add to `~/.copilot/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "novicist": { "source": { "source": "github", "repo": "sgarciagallego/agent-skills" }, "autoUpdate": true }
+  }
+}
+```
+
+In VS Code, run **Chat: Install Plugin From Source**, enter `https://github.com/sgarciagallego/agent-skills` and pick `lightweight-webmaster`. It updates daily.
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong> (manual updates)</summary>
+
+```bash
+gemini skills install https://github.com/sgarciagallego/agent-skills.git --path plugins/lightweight-webmaster/skills
+```
+
+Re-run it to update.
+
+</details>
+
+<details>
+<summary><strong>Grok Build, Kiro and other Agent Plugins hosts</strong></summary>
+
+They read the [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) `plugin.json` at the root of `plugins/lightweight-webmaster`. Install that folder as a plugin, the way your agent's docs describe.
+
+</details>
+
+<details>
+<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
+
+```bash
+npx skills@latest add sgarciagallego/agent-skills -a <agent>  # cursor, opencode, windsurf, amp, gemini-cli; omit -a to choose
+```
+
+Pick the skills you want when it asks. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills. You can also copy a folder from `plugins/lightweight-webmaster/skills` into your agent's skills folder; each one is self-contained.
+
+</details>
+
+<!-- install:end -->
 
 ## 🚀 Usage
 

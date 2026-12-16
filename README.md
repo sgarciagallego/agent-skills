@@ -17,56 +17,40 @@ Each plugin's README covers what it's for, who it isn't for, and its eval result
 
 ## 📦 Installation
 
-Claude Code and Codex read this repo's marketplaces directly. GitHub Copilot's plugin format hasn't been verified against its docs yet.
+Every plugin installs the same way, from this repo's `novicist` marketplace. A plugin updates itself, while skills.sh copies editable files that you update by hand. Pick one per agent, or every skill shows up twice.
 
-### Claude Code
+| Agent | Install | Updates itself? |
+|---|---|---|
+| Claude Code | `claude plugin marketplace add sgarciagallego/agent-skills`, then `claude plugin install <plugin>@novicist` | After a one-time opt-in |
+| Codex | `codex plugin marketplace add sgarciagallego/agent-skills`, then `codex plugin add <plugin>@novicist` | Yes, at startup |
+| GitHub Copilot | `copilot plugin marketplace add sgarciagallego/agent-skills`, then `copilot plugin install <plugin>@novicist` | After a one-time opt-in |
+| Gemini CLI | `gemini skills install https://github.com/sgarciagallego/agent-skills.git --path plugins/<plugin>/skills` | No |
+| Any other agent | `npx skills@latest add sgarciagallego/agent-skills -a <agent>` | No |
 
-```bash
-claude plugin marketplace add sgarciagallego/agent-skills
-claude plugin install lightweight-webmaster@novicist
-claude plugin install technical-storyteller@novicist
-```
-
-### GitHub Copilot
-
-```bash
-copilot plugin marketplace add sgarciagallego/agent-skills
-copilot plugin install lightweight-webmaster@novicist
-```
-
-### Codex CLI
-
-```bash
-codex plugin marketplace add sgarciagallego/agent-skills
-codex plugin add lightweight-webmaster@novicist
-```
-
-### Any other assistant that supports Agent Skills
-
-```bash
-npx skills add sgarciagallego/agent-skills
-```
-
-This lists every skill in the repo so you can pick. Each skill folder is self-contained.
+Each plugin's README has the full steps, including the one-time opt-ins.
 
 ## 🗂️ Repository structure
 
 ```text
 plugins/<name>/        One folder per plugin, with its own README, skills, evals and build script
-.claude-plugin/        Claude Code and Copilot marketplace
+.claude-plugin/        Claude Code and Copilot marketplace (Codex's fallback)
 .agents/plugins/       Codex marketplace
+.agents/               Rules for agents working on this repo, including the canonical install block
 skills.sh.json         Tells `npx skills` where each plugin's skills are
 .github/               Release workflow (release-please, one release per plugin)
 ```
 
 ## 🛠️ Development
 
-Each plugin builds and tests on its own. From a plugin's folder:
+From the repo root:
 
 ```bash
-node scripts/build.mjs --check
-claude plugin eval . --scaffold --no-publish
+npm install
+npm run check   # every plugin's build check, the frontmatter, manifests, marketplaces and README install blocks
+npm run build   # copy core/ into each skill and the install block into each README
 ```
+
+Run each plugin's evals from its folder with `claude plugin eval . --scaffold --no-publish`. [AGENTS.md](AGENTS.md) has the rules for changing the repo, and for adding a plugin.
 
 Releases use [release-please](https://github.com/googleapis/release-please) with [Conventional Commits](https://www.conventionalcommits.org/). Scope commits by plugin folder; each plugin gets its own changelog and tags (`lightweight-webmaster-v0.4.0`).
 
