@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: faq-next
+description: Production component in a Next.js project with Biome (single quotes, tabs).
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh

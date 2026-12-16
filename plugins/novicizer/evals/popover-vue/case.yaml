@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: popover-vue
+description: Dismissable info tip in a Vue app; checks for the popover attribute over a scripted toggle, outside-click handler or positioning library.
+tags: [prod]
+context:
+  scaffold_script: scaffold.sh

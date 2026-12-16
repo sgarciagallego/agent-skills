@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tests-vitest
+description: Neutral. Unit tests for an existing helper in a Vitest project; checks the tests match the project's runner and style and cover the real behaviour.
+tags: [prod, neutral]
+context:
+  scaffold_script: scaffold.sh

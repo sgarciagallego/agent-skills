@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: modal-radix
+description: Neutral. Modal in a React app that already uses Radix dialogs; checks the new modal follows the project's existing pattern.
+tags: [prod, neutral]
+context:
+  scaffold_script: scaffold.sh

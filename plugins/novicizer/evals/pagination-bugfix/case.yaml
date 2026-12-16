@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pagination-bugfix
+description: Neutral. Small bug fix in a TypeScript helper; checks the fix is correct and stays minimal.
+tags: [prod, neutral]
+context:
+  scaffold_script: scaffold.sh
