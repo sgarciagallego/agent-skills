@@ -1,0 +1,18 @@
+{
+  "name": "technical-storyteller",
+  "description": "Write and review technical and professional writing that reads as human, not AI, in your own voice, using a best-practice template for each kind of piece (tutorials, case studies, CVs, STAR answers, ADRs, changelogs and more).",
+  "version": "0.2.0",
+  "author": {
+    "name": "Sergio Garcia Gallego",
+    "url": "https://www.novicist.com"
+  },
+  "homepage": "https://www.novicist.com",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "technical-writing",
+    "voice",
+    "humanize",
+    "templates"
+  ]
+}

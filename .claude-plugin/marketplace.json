@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "novicist-skills",
+  "owner": {
+    "name": "Sergio Garcia Gallego",
+    "url": "https://www.novicist.com"
+  },
+  "description": "Agent skills and plugins by Sergio Garcia Gallego.",
+  "plugins": [
+    {
+      "name": "technical-storyteller",
+      "source": "./plugins/technical-storyteller",
+      "description": "Write and review technical and professional writing that reads as human, not AI, in your own voice, using a best-practice template for each kind of piece (tutorials, case studies, CVs, STAR answers, ADRs, changelogs and more).",
+      "license": "MIT",
+      "keywords": [
+        "writing",
+        "technical-writing",
+        "voice",
+        "humanize",
+        "templates"
+      ]
+    }
+  ]
+}
