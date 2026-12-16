@@ -19,7 +19,8 @@
 					"jsonpath": "$.version"
 				}
 			],
-			"last-release-sha": "c314b5754b6461fc0b9cc69f1f930c54a4e26e59"
+			"last-release-sha": "c314b5754b6461fc0b9cc69f1f930c54a4e26e59",
+			"release-as": "0.5.0"
 		},
 		"plugins/technical-storyteller": {
 			"release-type": "simple",
