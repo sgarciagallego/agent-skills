@@ -136,7 +136,18 @@ The cases in `evals/` run each task with and without the plugin and score both. 
 claude plugin eval . --allow-tools Write Edit --scaffold --no-publish
 ```
 
-EVAL_RESULTS
+The first run (2026-12-16, Claude Code, three runs per arm, $4.26) put the plugin ahead on average (mean Δ +0.17):
+
+| Case | With | Without | Δ |
+|---|---|---|---|
+| Doesn't invent facts for a personal post | 0.67 | 0.00 | +0.67 |
+| Changelog in Keep a Changelog shape | 0.67 | 0.50 | +0.17 |
+| Follows a project voice profile | 1.00 | 0.83 | +0.17 |
+| Reviews an AI-written paragraph | 1.00 | 1.00 | 0.00 |
+| Stays out of a coding question | 1.00 | 1.00 | 0.00 |
+| STAR interview answer | 0.50 | 0.50 | 0.00 |
+
+The STAR and changelog quality graders failed drafts that looked correct in both arms, so they still need calibrating. The review case already scores full marks without the plugin, so it needs a harder paragraph to show a difference.
 
 ## 🙏 Credits
 
