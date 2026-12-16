@@ -176,6 +176,7 @@ skills/           The three skills, each with its own copy of what it needs
 evals/            Eval cases for claude plugin eval
 scripts/          Build script that copies core/ into each skill and validates it
 plugin.json       Agent Plugins manifest
+assets/           Plugin icon (icon.svg is the source of icon.png)
 .claude-plugin/   Claude Code plugin manifest
 ```
 

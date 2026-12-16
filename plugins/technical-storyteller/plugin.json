@@ -17,5 +17,13 @@
 		"ai-detection",
 		"humanize",
 		"templates"
-	]
+	],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"composerIcon": "./assets/icon.png",
+				"logo": "./assets/icon.png"
+			}
+		}
+	}
 }
