@@ -18,7 +18,8 @@
 					"path": ".claude-plugin/plugin.json",
 					"jsonpath": "$.version"
 				}
-			]
+			],
+			"last-release-sha": "c314b5754b6461fc0b9cc69f1f930c54a4e26e59"
 		},
 		"plugins/technical-storyteller": {
 			"release-type": "simple",
