@@ -8,8 +8,8 @@
 	},
 	"plugins": [
 		{
-			"name": "novicizer",
-			"source": "./plugins/novicizer",
+			"name": "lightweight-webmaster",
+			"source": "./plugins/lightweight-webmaster",
 			"description": "Build web code that follows each project's own conventions, the framework's current docs and the Rule of Least Power."
 		},
 		{

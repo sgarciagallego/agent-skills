@@ -1,0 +1,29 @@
+{
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node",
+						"args": ["${CLAUDE_PLUGIN_ROOT}/skills/lightweight-webmaster-prod/scripts/edit-check.mjs", "hook", "session-start"],
+						"timeout": 10
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write|MultiEdit",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node",
+						"args": ["${CLAUDE_PLUGIN_ROOT}/skills/lightweight-webmaster-prod/scripts/edit-check.mjs", "hook", "post-edit"],
+						"timeout": 120
+					}
+				]
+			}
+		]
+	}
+}

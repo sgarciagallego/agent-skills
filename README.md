@@ -10,7 +10,7 @@ Agent skills and plugins by Sergio Garcia Gallego. They work in any assistant th
 
 | Plugin | What it does |
 |---|---|
-| [novicizer](plugins/novicizer) | Builds web code that follows each project's own conventions, the framework's current docs and the Rule of Least Power, with accessible and lightweight results |
+| [lightweight-webmaster](plugins/lightweight-webmaster) | Builds web code that follows each project's own conventions, the framework's current docs and the Rule of Least Power, with accessible and lightweight results |
 | [technical-storyteller](plugins/technical-storyteller) | Writes and reviews technical and professional writing that reads as human, not AI, in your own voice, with a best-practice template for each kind of piece |
 
 Each plugin's README covers what it's for, who it isn't for, and its eval results.
@@ -23,7 +23,7 @@ Claude Code and Codex read this repo's marketplaces directly. GitHub Copilot's p
 
 ```bash
 claude plugin marketplace add sgarciagallego/agent-skills
-claude plugin install novicizer@novicist
+claude plugin install lightweight-webmaster@novicist
 claude plugin install technical-storyteller@novicist
 ```
 
@@ -31,14 +31,14 @@ claude plugin install technical-storyteller@novicist
 
 ```bash
 copilot plugin marketplace add sgarciagallego/agent-skills
-copilot plugin install novicizer@novicist
+copilot plugin install lightweight-webmaster@novicist
 ```
 
 ### Codex CLI
 
 ```bash
 codex plugin marketplace add sgarciagallego/agent-skills
-codex plugin add novicizer@novicist
+codex plugin add lightweight-webmaster@novicist
 ```
 
 ### Any other assistant that supports Agent Skills
@@ -68,7 +68,7 @@ node scripts/build.mjs --check
 claude plugin eval . --scaffold --no-publish
 ```
 
-Releases use [release-please](https://github.com/googleapis/release-please) with [Conventional Commits](https://www.conventionalcommits.org/). Scope commits by plugin folder; each plugin gets its own changelog and tags (`novicizer-v0.4.0`).
+Releases use [release-please](https://github.com/googleapis/release-please) with [Conventional Commits](https://www.conventionalcommits.org/). Scope commits by plugin folder; each plugin gets its own changelog and tags (`lightweight-webmaster-v0.4.0`).
 
 ## 📄 Licence
 
