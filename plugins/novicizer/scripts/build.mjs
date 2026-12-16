@@ -6,7 +6,7 @@ const HELP = `Usage: node scripts/build.mjs [--check]
 
 Copies the shared files in core/ into each skill, so every skill folder is
 self-contained (installers copy a single skill folder), then validates the
-skills against the Agent Skills spec and plugin.json against Agent Plugins 1.0.
+skills against the Agent Skills spec and plugin.json against Agent Plugins 1.1.
 
 Options:
   --check   Change nothing; exit 1 if any skill is out of date or invalid
@@ -191,13 +191,13 @@ for (const skill of fs.readdirSync(path.join(root, 'skills'))) {
 	}
 }
 
-// Agent Plugins 1.0: https://github.com/agentplugins/agent-plugins-spec
+// Agent Plugins 1.1: https://github.com/agentplugins/agent-plugins-spec
 const MANIFEST_FIELDS = ['$schema', 'name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords', 'extensions'];
 const manifest = JSON.parse(read(path.join(root, 'plugin.json')));
 const claude = JSON.parse(read(path.join(root, '.claude-plugin/plugin.json')));
 
-if (manifest.$schema !== 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json') {
-	errors.push('plugin.json: $schema must be the Agent Plugins 1.0.0 identifier');
+if (manifest.$schema !== 'https://agent-plugins.org/schemas/1.1.0/plugin.schema.json') {
+	errors.push('plugin.json: $schema must be the Agent Plugins 1.1.0 identifier');
 }
 
 for (const key of Object.keys(manifest)) {

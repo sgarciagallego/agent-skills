@@ -1,3 +1,5 @@
+<!-- Generated from core/references/voice-profile.template.md by scripts/build.mjs. Edit that file, not this copy. -->
+
 ---
 name: <Your name>
 locale: <en-GB | en-US | en-AU | …>
@@ -5,9 +7,9 @@ locale: <en-GB | en-US | en-AU | …>
 
 <!--
 Voice profile for the technical-storyteller plugin.
-Save it as ~/.claude/technical-storyteller/voice-profile.md (all projects) or
-.claude/technical-storyteller/voice-profile.md (one project; this one wins).
-The `profile` skill can build it from your writing. Delete any section you don't need.
+Save it as ~/.config/technical-storyteller/voice-profile.md (all projects) or
+.agents/technical-storyteller/voice-profile.md in a project (that project only; it wins there).
+The technical-storyteller-profile skill can build it from your writing. Delete any section you don't need.
 -->
 
 # Voice

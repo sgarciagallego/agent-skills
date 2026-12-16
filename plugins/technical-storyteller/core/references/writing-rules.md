@@ -1,6 +1,6 @@
 # Writing rules and registers
 
-These rules apply to every writer. The writer's voice profile (see `../SKILL.md` § Voice profile) adds to them. Where the two conflict, the profile wins, and a sample the writer gives in the conversation beats both.
+These rules apply to every writer. The writer's voice profile (see `routing.md` § Finding the voice profile) adds to them. Where the two conflict, the profile wins, and a sample the writer gives in the conversation beats both.
 
 ## Always
 
@@ -23,7 +23,7 @@ These rules apply to every writer. The writer's voice profile (see `../SKILL.md`
 
 ## Registers
 
-The table in `../SKILL.md` § 1 sets each kind of piece's default register. The profile can override it, and fills in the writer's markers for each register.
+`routing.md` sets each kind of piece's default register. The profile can override it, and fills in the writer's markers for each register.
 
 - **Warm:** personal blog posts, tutorials, social posts, casual email. Personal reasons before the how, plainly stated opinions, light humour if the writer has it, exclamations at real moments, and a short personal sign-off. Casual words ("of course", "feel free to") are allowed at the writer's own rate.
 - **Tight:** case studies, explainers, CVs, design docs. A dated, situated opener (who, when, where, what). Evidence rather than assertion: tested claims, short exact quotes from primary sources, versions. Visible honesty about what was wrong and what's still open. Name the trade-offs. Describe the work at the level of the writer's role, not feature by feature. No minimisers or filler ("simply", "just", "easy", "obviously", "of course", "basically", "note that"). Few exclamations or dashes.

@@ -1,18 +1,20 @@
 {
-  "name": "technical-storyteller",
-  "description": "Write and review technical and professional writing that reads as human, not AI, in your own voice, using a best-practice template for each kind of piece (tutorials, case studies, CVs, STAR answers, ADRs, changelogs and more).",
-  "version": "0.2.0",
-  "author": {
-    "name": "Sergio Garcia Gallego",
-    "url": "https://www.novicist.com"
-  },
-  "homepage": "https://www.novicist.com",
-  "license": "MIT",
-  "keywords": [
-    "writing",
-    "technical-writing",
-    "voice",
-    "humanize",
-    "templates"
-  ]
+	"name": "technical-storyteller",
+	"version": "0.2.0",
+	"description": "Write and review technical and professional writing that reads as human, not AI, in your own voice, using a best-practice template for each kind of piece: tutorials, case studies, CVs, STAR answers, ADRs, changelogs and more.",
+	"author": {
+		"name": "Sergio Garcia Gallego",
+		"url": "https://novicist.com"
+	},
+	"homepage": "https://github.com/sgarciagallego/agent-skills/tree/main/plugins/technical-storyteller",
+	"repository": "https://github.com/sgarciagallego/agent-skills",
+	"license": "MIT",
+	"keywords": [
+		"writing",
+		"technical-writing",
+		"voice",
+		"ai-detection",
+		"humanize",
+		"templates"
+	]
 }

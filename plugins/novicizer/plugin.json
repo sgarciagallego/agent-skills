@@ -1,5 +1,5 @@
 {
-	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
 	"name": "novicizer",
 	"version": "0.4.0",
 	"description": "Build web code that follows each project's own conventions, the framework's current docs and the Rule of Least Power: HTML before CSS before JavaScript, build before server before client, accessible and lightweight by default.",

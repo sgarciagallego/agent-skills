@@ -1,12 +1,10 @@
 {
 	"$schema": "https://json.schemastore.org/claude-code-marketplace.json",
 	"name": "novicist",
+	"description": "Sergio Garcia Gallego's agent skills and plugins.",
 	"owner": {
 		"name": "Sergio Garcia Gallego",
 		"url": "https://github.com/sgarciagallego"
-	},
-	"metadata": {
-		"description": "Sergio Garcia Gallego's agent skills and plugins."
 	},
 	"plugins": [
 		{

@@ -2,7 +2,7 @@
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec-black.svg)](https://agentskills.io/specification)
-[![Agent Plugins 1.0](https://img.shields.io/badge/Agent%20Plugins-1.0-black.svg)](https://github.com/agentplugins/agent-plugins-spec)
+[![Agent Plugins 1.1](https://img.shields.io/badge/Agent%20Plugins-1.1-black.svg)](https://github.com/agentplugins/agent-plugins-spec)
 
 Agent skills that help AI coding assistants write web code the way your project already does it, with accessible and lightweight results. They work in any assistant that can install skills, including Claude Code, Codex, GitHub Copilot and Grok Build (formerly Cursor).
 
@@ -131,7 +131,7 @@ plugin.json       Agent Plugins manifest
 Installers copy a single skill folder and nothing outside it, so every skill gets its own copy of the shared files in `core/`.
 
 1. Edit `core/references/`, `core/scripts/` or a skill's own `SKILL.md`. Don't edit the copies in `skills/*/references/` or `skills/*/scripts/`; each one starts with a note saying so.
-2. Run `node scripts/build.mjs` from `plugins/novicizer`. It copies the changes into every skill, then checks the skills against the [Agent Skills specification](https://agentskills.io/specification) and `plugin.json` against Agent Plugins 1.0.
+2. Run `node scripts/build.mjs` from `plugins/novicizer`. It copies the changes into every skill, then checks the skills against the [Agent Skills specification](https://agentskills.io/specification) and `plugin.json` against Agent Plugins 1.1.
 3. Run `node scripts/build.mjs --check` before committing. It changes nothing and fails if a copy is out of date or a skill is invalid.
 
 The list of reference files each skill gets is at the top of `scripts/build.mjs`.

@@ -1,42 +1,147 @@
 # technical-storyteller
 
-Write and review technical and professional writing that reads as human, not AI, and sounds like you.
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec-black.svg)](https://agentskills.io/specification)
+[![Agent Plugins 1.1](https://img.shields.io/badge/Agent%20Plugins-1.1-black.svg)](https://github.com/agentplugins/agent-plugins-spec)
 
-## What it does
+Agent skills that help AI assistants write technical and professional pieces that read as human, not AI, and sound like you. They work in any assistant that can install skills, including Claude Code, Codex, GitHub Copilot and Grok Build (formerly Cursor).
 
-- **Spots the signs of AI writing.** A checklist distilled from Wikipedia's "Signs of AI writing" field guide and the humanizer plugin, sorted by model era. It also lists the signs of human writing to keep, so real quirks don't get sanded off.
-- **Picks the right template.** It classifies the piece and loads a template built on a recognised source: Diátaxis for tutorials and explainers, STAR for interview answers, a one-page crib sheet, UK careers guidance for CVs and cover letters, Keep a Changelog and SemVer, Nygard's ADRs, Google design docs and the Rust RFC template, Make a README, Google's guidance on PR descriptions, Conventional Comments and Sessionize for talk abstracts.
-- **Writes in your voice.** It follows a voice profile built from your own writing, with registers for different kinds of piece (warm, tight, spoken, neutral).
-- **Never invents facts.** Missing opinions, numbers and anecdotes are asked for or flagged, never made up. Every draft is checked twice for AI tells before it's returned.
+The skills have no voice of their own. Your voice comes from a profile built from your own writing, and the structure of each piece comes from a recognised best-practice source. What the skills add is set out in Features.
 
-## Install
+## ✨ Features
 
-```
-/plugin marketplace add <owner>/agent-skills
-/plugin install technical-storyteller@novicist-skills
-```
+- **No signs of AI writing.** Every draft is checked twice against a catalogue distilled from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) field guide and the [humanizer](https://github.com/blader/humanizer) plugin, sorted by model era: inflated significance, not-X-but-Y contrasts, forced triads, trailing "-ing" phrases, chatbot residue and more. It also lists the signs of human writing to keep, so real quirks don't get sanded off.
+- **The right template for the piece.** The assistant classifies what you're writing and loads a template built on a recognised source: [Diátaxis](https://diataxis.fr/) for tutorials and explainers, STAR for interview answers, UK careers guidance for CVs and cover letters, [Keep a Changelog](https://keepachangelog.com/) and SemVer, Nygard's ADRs, Google design docs and the Rust RFC template, [Make a README](https://www.makeareadme.com/), Google's CL-description guidance, Conventional Comments and Sessionize for talk abstracts.
+- **Your voice, not a generic one.** A voice profile records your openers, transitions, punctuation habits, sign-offs and the corrections you keep making, quoting your own writing. Each kind of piece gets a register: warm for blog posts, tight for case studies and CVs, spoken for interview answers, neutral for docs.
+- **Nothing made up.** Opinions, anecdotes, numbers and dates come from you or a real source. When one is missing, the assistant asks, or leaves a visible `[TODO]`.
 
-## Skills
+## 🎯 Is it for you?
 
-| Skill | Use it to |
+### Who it's for
+
+- Developers and technical people who write blog posts, docs, case studies or job applications with an AI assistant, and are tired of drafts that sound like a press release.
+- People who want a CV, STAR answer, changelog or ADR in the shape reviewers expect, without having to look the format up each time.
+
+### Who it isn't for
+
+- Fiction, marketing copy or academic papers. The templates and registers are built for technical and professional writing.
+- Anyone hoping to pass AI text off as hand-written. The skills write in your voice from facts you give them; they won't invent your experience, and they're no help for getting around detectors.
+- Writers happy with their assistant's default voice. Building a profile takes a few samples and a few minutes.
+
+## 🧰 Skills
+
+| Skill | Use it for |
 |---|---|
-| `write` | Draft a new piece: classify → brief → template → draft → remove AI tells twice → self-audit |
-| `review` | Check or rewrite existing text: report the tells, then fix them if asked |
-| `profile` | Build or update your voice profile from your own writing samples |
+| [`technical-storyteller-write`](skills/technical-storyteller-write/SKILL.md) | New pieces: classify, brief, template, draft, remove AI tells twice, self-audit |
+| [`technical-storyteller-review`](skills/technical-storyteller-review/SKILL.md) | Existing text: report the tells and voice drift, then rewrite if asked |
+| [`technical-storyteller-profile`](skills/technical-storyteller-profile/SKILL.md) | Building or updating your voice profile from your own writing |
 
-## Your voice profile
+## 📦 Installation
 
-The first time, ask Claude to "set up my voice profile" and give it two or more pieces you wrote **without** AI help (files, URLs or pasted text). It saves the profile to:
+### Claude Code
 
-- `~/.claude/technical-storyteller/voice-profile.md`: every project
-- `.claude/technical-storyteller/voice-profile.md`: one project (this one wins)
+```bash
+claude plugin marketplace add sgarciagallego/agent-skills
+claude plugin install technical-storyteller@novicist
+```
 
-The profile stays on your machine and is never part of the plugin. Without a profile, the plugin writes in a plain, neutral voice. The format is in `skills/write/references/voice-profile.template.md`.
+### GitHub Copilot
 
-## Sources
+In the Copilot CLI:
 
-All external sources are listed in `skills/write/references/sources.md`. The AI-tells checklist adapts material from Wikipedia (CC BY-SA 4.0) and from blader/humanizer (MIT).
+```bash
+copilot plugin marketplace add sgarciagallego/agent-skills
+copilot plugin install technical-storyteller@novicist
+```
 
-## Licence
+In VS Code, install the plugin from source with `https://github.com/sgarciagallego/agent-skills`, from the `plugins/technical-storyteller` folder.
 
-MIT
+### Codex CLI
+
+```bash
+codex plugin marketplace add sgarciagallego/agent-skills
+codex plugin add technical-storyteller@novicist
+```
+
+### Grok Build (formerly Cursor) and Kiro
+
+These assistants support [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) and read the `plugin.json` at the root of this plugin's folder. Install `plugins/technical-storyteller` from the repo as a plugin, the way your assistant's docs describe.
+
+### Any other assistant that supports Agent Skills
+
+```bash
+npx skills add sgarciagallego/agent-skills --skill technical-storyteller-write --skill technical-storyteller-review --skill technical-storyteller-profile
+```
+
+You can also copy the folders in `skills/` into your assistant's skills folder, usually `.agents/skills/`. Each skill folder is self-contained.
+
+## 🚀 Usage
+
+Start by building your voice profile. Give the assistant two or more pieces you wrote **without** AI help: files, URLs or pasted text.
+
+```text
+Set up my voice profile from these posts: <links or files>
+```
+
+Then ask in your own words:
+
+```text
+Write my answer to "tell me about a time you disagreed with a teammate". Here's what happened: …
+Add the 2.1.0 release to CHANGELOG.md from these notes.
+Does this case study sound like AI?
+```
+
+To call a skill by name in Claude Code, use `/technical-storyteller:technical-storyteller-write` (or `-review`, `-profile`). Other assistants use the skill's name on its own.
+
+## 🎙️ Your voice profile
+
+The profile is a Markdown file that stays on your machine and is never part of the plugin. The skills use the first one they find:
+
+| Location | Scope |
+|---|---|
+| `.agents/technical-storyteller/voice-profile.md` (or `.claude/…`) in a project | That project only |
+| `~/.config/technical-storyteller/voice-profile.md` (or under `$XDG_CONFIG_HOME`) | Every project |
+| `~/.claude/technical-storyteller/voice-profile.md` | Every project (Claude Code fallback) |
+
+Without a profile, the skills write in a plain, neutral voice. The format is in [`voice-profile.template.md`](core/references/voice-profile.template.md).
+
+## 🗂️ Repository structure
+
+technical-storyteller lives in `plugins/technical-storyteller` of the [agent-skills](https://github.com/sgarciagallego/agent-skills) repo, which holds the marketplaces for every assistant. Shared files live in `core/`, and the build script copies them into each skill:
+
+```text
+core/references/  Shared references and templates (edit these)
+skills/           The three skills, each with its own copy of what it needs
+evals/            Eval cases for claude plugin eval
+scripts/          Build script that copies core/ into each skill and validates it
+plugin.json       Agent Plugins manifest
+.claude-plugin/   Claude Code plugin manifest
+```
+
+## 🛠️ Development
+
+Installers copy a single skill folder and nothing outside it, so every skill gets its own copy of the shared files in `core/`.
+
+1. Edit `core/references/` or a skill's own `SKILL.md`. Don't edit the copies in `skills/*/references/`; each one starts with a note saying so.
+2. Run `node scripts/build.mjs` from `plugins/technical-storyteller`. It copies the changes into every skill, then checks the skills against the [Agent Skills specification](https://agentskills.io/specification) and `plugin.json` against Agent Plugins 1.1.
+3. Run `node scripts/build.mjs --check` before committing. It changes nothing, and it fails if a copy is out of date or a skill is invalid.
+
+The list of reference files each skill gets is at the top of `scripts/build.mjs`.
+
+## 🧪 Evals
+
+The cases in `evals/` run each task with and without the plugin and score both. Running them needs Claude Code. From `plugins/technical-storyteller`:
+
+```bash
+claude plugin eval . --allow-tools Write Edit --scaffold --no-publish
+```
+
+EVAL_RESULTS
+
+## 🙏 Credits
+
+The AI-tells catalogue adapts material from Wikipedia's "Signs of AI writing" (CC BY-SA 4.0) and [blader/humanizer](https://github.com/blader/humanizer) (MIT). Every external source is listed in [`sources.md`](core/references/sources.md).
+
+## 📄 Licence
+
+[MIT](LICENSE) © Sergio Garcia Gallego
