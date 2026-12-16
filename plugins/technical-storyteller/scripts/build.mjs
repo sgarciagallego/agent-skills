@@ -36,7 +36,7 @@ const check = args.includes('--check');
 // gets every file in core/scripts/, if there is one.
 const REFERENCES = {
 	'technical-storyteller-write': ['routing', 'writing-rules', 'ai-tells', 'seo', 'sources', 'voice-profile.template', 'templates/*'],
-	'technical-storyteller-review': ['routing', 'writing-rules', 'ai-tells', 'sources', 'templates/*'],
+	'technical-storyteller-review': ['routing', 'writing-rules', 'ai-tells', 'tells-refresh', 'sources', 'templates/*'],
 	'technical-storyteller-profile': ['writing-rules', 'ai-tells', 'voice-profile.template'],
 };
 

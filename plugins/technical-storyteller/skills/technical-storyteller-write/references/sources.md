@@ -9,6 +9,14 @@ Every external source the references draw on, for credit and for checking again 
 - Wikipedia, "Wikipedia:Signs of AI writing" (WP:AISIGNS): https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
 - blader, `humanizer` Claude plugin, v5.0.0 (MIT): https://github.com/blader/humanizer
 
+## How AI detectors work
+
+- GPTZero, "Perplexity and burstiness: what is it?": https://gptzero.me/news/perplexity-and-burstiness-what-is-it/
+- GPTZero help, on moving from perplexity and burstiness to a deep-learning model: https://support.gptzero.me/articles/9585228410-how-do-i-interpret-burstiness-or-perplexity
+- Tufts, Zhao and Li, "A Practical Examination of AI-Generated Text Detectors for Large Language Models": https://arxiv.org/html/2412.05139v3
+- Pangram, "DAMAGE: Detecting Adversarially Modified AI Generated Text": https://arxiv.org/html/2501.03437v1
+- Stanford HAI, "AI-Detectors Biased Against Non-Native English Writers": https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers
+
 ## Templates and best practice
 
 - Diátaxis: https://diataxis.fr/ (tutorials, how-to guides, reference, explanation)

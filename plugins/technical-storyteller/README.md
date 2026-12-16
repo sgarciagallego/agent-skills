@@ -157,6 +157,14 @@ The profile is a Markdown file that stays on your machine and is never part of t
 
 Without a profile, the skills write in a plain, neutral voice. The format is in [`voice-profile.template.md`](core/references/voice-profile.template.md).
 
+## 🔎 Keeping the AI tells current
+
+The tells that ship with the plugin are a snapshot from when it was released. Newer ones go in your own `ai-tells.local.md`, saved next to your voice profile, so the list can grow without a plugin update. The skills read every tells file they find (your own, then the project's) alongside the bundled list, and an entry under `## Don't flag` switches a bundled tell off.
+
+To update it, ask for a refresh: "refresh my AI tells". The review skill reads Wikipedia's "Signs of AI writing", the `humanizer` plugin and this plugin's latest list, shows you what's new, and saves only what you approve. You can also edit the file by hand, or say "add this to my tells" during a review.
+
+The bundled list includes the statistical patterns AI detectors look for: predictable word choice, even rhythm, and text with nothing only you could know. These are treated as writing problems to fix. The plugin doesn't try to trick detectors, and nothing can guarantee a pass.
+
 ## 🗂️ Repository structure
 
 technical-storyteller lives in `plugins/technical-storyteller` of the [agent-skills](https://github.com/sgarciagallego/agent-skills) repo, which holds the marketplaces for every assistant. Shared files live in `core/`, and the build script copies them into each skill:

@@ -35,3 +35,14 @@ Use the first of these that exists:
 If one exists, it beats the generic voice guidance: its registers, its samples and its `# Template notes`. A writing sample the user gives in the conversation beats the profile. The order of strength is: a sample in the conversation, then the profile's template note, then the profile, then the template, then `writing-rules.md`.
 
 If you can't read files outside the project, ask the user to paste their profile.
+
+## Finding the writer's tells file
+
+`ai-tells.md` ships with the skill and only changes when the skill is updated. New tells, and corrections to old ones, go in a file of the writer's own, named `ai-tells.local.md`, next to their voice profile. Read every one that exists, not just the first:
+
+1. For the user: `$XDG_CONFIG_HOME/technical-storyteller/ai-tells.local.md` (by default `~/.config/technical-storyteller/ai-tells.local.md`), then `~/.claude/technical-storyteller/ai-tells.local.md`
+2. In the current project: `.agents/technical-storyteller/ai-tells.local.md`, then `.claude/technical-storyteller/ai-tells.local.md`
+
+Check a piece against `ai-tells.md` and these files together. Where they disagree, a project file beats a user file, and both beat `ai-tells.md`. An entry under `## Don't flag` switches a bundled tell off.
+
+If the newest `Last refreshed` date in these files, or the `Last checked` date in `ai-tells.md` when there's no file, is more than six months old, mention once that the review skill can refresh the tells. Don't refresh without being asked.

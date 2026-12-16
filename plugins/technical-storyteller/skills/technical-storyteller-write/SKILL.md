@@ -35,7 +35,7 @@ Write the whole draft in the register from step 1, using the profile's markers f
 
 ## 5. Remove the AI tells, twice
 
-Check the draft against every section of `references/ai-tells.md` and fix what you find. Then go through it again from the top, because one pass always leaves some behind. On the second pass, pay most attention to:
+Check the draft against every section of `references/ai-tells.md`, and the writer's own tells files (`references/routing.md` § Finding the writer's tells file), and fix what you find. Then go through it again from the top, because one pass always leaves some behind. On the second pass, pay most attention to:
 
 - not-X-but-Y contrasts, one-line closers, forced triads and trailing "-ing" phrases
 - staged openers ("Here's the thing", "Let's dive in")
@@ -46,7 +46,7 @@ Check the draft against every section of `references/ai-tells.md` and fix what y
 ## 6. Self-audit, then return
 
 - [ ] Every fact, number, version and opinion has a source or is flagged `[TODO]`.
-- [ ] Nothing from `references/ai-tells.md` is left that isn't deliberate.
+- [ ] Nothing from `references/ai-tells.md` or the writer's tells files is left that isn't deliberate.
 - [ ] The register matches step 1, and the spelling follows the profile's locale throughout.
 - [ ] The template's checklist passes.
 - [ ] Read aloud, it sounds like the profile's samples, not a press release.

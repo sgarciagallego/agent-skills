@@ -1,6 +1,21 @@
 # Signs of AI writing: checklist
 
+Last checked: 2026-12-16
+
 Distilled from Wikipedia's "Signs of AI writing" field guide (WP:AISIGNS) and the `humanizer` plugin by blader (MIT). Both sources are in `sources.md`.
+
+## Contents
+
+- How to use this
+- 1. Content: significance and padding
+- 2. Language and grammar
+- 3. Rhythm and structure
+- 4. Formatting
+- 5. Chat and draft residue
+- 6. Citations and facts
+- 7. Statistical tells (what detectors measure)
+- 8. Signs of human writing (keep these)
+- Weak alone (don't flag on their own)
 
 ## How to use this
 
@@ -8,6 +23,7 @@ Distilled from Wikipedia's "Signs of AI writing" field guide (WP:AISIGNS) and th
 - **Fix the underlying problem, not the surface.** Swapping "delve" for "dig into" keeps the empty sentence. Ask what the sentence is for: if nothing, cut it; if it's hiding a fact, state the fact.
 - **The tells change with each generation of models.** Older ones (promotional words, "In conclusion") are less common now; newer ones (short punchy sentences, "rather than" corrections, procedural assurance) are rising. Check every section.
 - Fixes must not add tells of their own. A rewrite full of fragments and staged reveals is just as recognisable.
+- **This list is a snapshot.** Newer tells live in the writer's own tells file (see `routing.md` § Finding the writer's tells file), which is read alongside this one and wins where they disagree. The review skill can refresh it from the live sources.
 
 ## 1. Content: significance and padding
 
@@ -75,7 +91,20 @@ Distilled from Wikipedia's "Signs of AI writing" field guide (WP:AISIGNS) and th
 - **Version-free claims** about fast-moving tools. Name the version or the date ("As of Next.js 16").
 - **Borrowed authority.** "According to best practices", "industry standard", with no source.
 
-## 7. Signs of human writing (keep these)
+## 7. Statistical tells (what detectors measure)
+
+AI detectors don't read for meaning. Early GPTZero scored *perplexity* (how predictable each word is to a language model) and *burstiness* (how much that predictability varies between sentences). Zero-shot detectors such as DetectGPT and Binoculars compare word probabilities under one or more models. Current tools (GPTZero since 2023, Pangram, Originality.ai, Turnitin) are classifiers trained on large sets of human and AI text, including text run through "humanizer" tools. All of them pick up the same underlying patterns, which also make prose dull to read:
+
+- **The most likely word, every time.** Stock collocations ("plays a key role", "a wide range of", "in today's fast-paced world", "take it to the next level") and the safest adjective available. *Fix:* the specific word, or the concrete detail the phrase was standing in for: the version, the error message, the number, the name.
+- **Even rhythm.** Sentence after sentence of 15 to 25 words, each with one clause and one idea. *Fix:* let the content set the length. A key fact can be short. A chain of reasoning can run long. Don't alternate short and long on a schedule: a fixed alternation is just another pattern.
+- **Even paragraphs.** Every paragraph the same length and the same shape. *Fix:* split where the thought changes, and let a single-sentence paragraph stand when it carries one point.
+- **Nothing only this writer could know.** Text that any model could produce from the topic alone. This is the strongest signal and the hardest to fake. *Fix:* the writer's own facts, decisions, mistakes and opinions, which only they can supply. Ask for them rather than inventing them.
+- **Transitions doing the work.** Sentences that open with "Additionally", "Furthermore", "Moreover", "As a result", "In addition", one after another. *Fix:* order the ideas so the link is obvious, and drop most connectors.
+- **One flat level of confidence.** Every claim hedged the same amount, and no stance taken. *Fix:* commit where the writer is sure, and hedge only where they really aren't.
+
+Don't game the detectors. Invisible characters, lookalike letters, planted typos and rewriting until a detector's score drops don't make the writing better, and current classifiers are trained on exactly these tricks. No method guarantees a pass. Detectors also flag human writing, especially from non-native writers, so a score is never proof either way. Write better and use real input from the writer: that is what lasts.
+
+## 8. Signs of human writing (keep these)
 
 These come from Wikipedia's "signs of human writing" and from human-written technical posts. Don't sand them off:
 
