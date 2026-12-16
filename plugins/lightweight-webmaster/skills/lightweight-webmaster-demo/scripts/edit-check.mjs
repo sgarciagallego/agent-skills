@@ -30,14 +30,10 @@ Examples:
 
 const configBase = process.env.XDG_CONFIG_HOME ?? path.join(os.homedir(), '.config');
 const configFile = path.join(configBase, 'lightweight-webmaster', 'projects.json');
-// The plugin was called novicizer before 0.5.0. Settings saved under the old
-// name are still read until the first change saves them under the new one.
-const legacyConfigFile = path.join(configBase, 'novicizer', 'projects.json');
 
 function load() {
 	try {
-		const file = fs.existsSync(configFile) || !fs.existsSync(legacyConfigFile) ? configFile : legacyConfigFile;
-		return JSON.parse(fs.readFileSync(file, 'utf8'));
+		return JSON.parse(fs.readFileSync(configFile, 'utf8'));
 	} catch {
 		return {};
 	}

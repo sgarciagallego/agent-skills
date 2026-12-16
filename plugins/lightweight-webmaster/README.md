@@ -8,7 +8,6 @@ Agent skills that help AI coding assistants write web code the way your project 
 
 The skills have no coding style of their own. They take the style from your project and the approach from the framework's current docs. What they add is a short list of outcomes, set out in Features.
 
-> Called **novicizer** before 0.5.0. If you installed it under that name, uninstall it and install `lightweight-webmaster@novicist`. Edit-check settings saved under the old name are still read.
 
 ## ✨ Features
 
