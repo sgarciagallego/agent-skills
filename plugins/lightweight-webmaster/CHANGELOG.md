@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/sgarciagallego/agent-skills/compare/lightweight-webmaster-v0.4.0...lightweight-webmaster-v0.5.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **lightweight-webmaster:** install lightweight-webmaster@novicist instead of novicizer@novicizer, and call /lightweight-webmaster:lightweight-webmaster-prod instead of /novicizer:novicizer-prod.
+
+### Features
+
+* **lightweight-webmaster:** rename novicizer to lightweight-webmaster ([24f3a6c](https://github.com/sgarciagallego/agent-skills/commit/24f3a6c861b09b53af66a5c26594d7bc7691c6c1))
+
 ## [0.4.0](https://github.com/sgarciagallego/agent-skills/compare/lightweight-webmaster-v0.3.0...lightweight-webmaster-v0.4.0) (2026-12-12)
 
 
