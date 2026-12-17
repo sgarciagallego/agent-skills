@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: profile-build
+description: Build a voice profile and voice samples from three public-domain posts, one in an employer's house style; checks the house-style post isn't taken as the writer's voice, plus quoted markers, rates and exact passages.
+tags: [profile]
+context:
+  scaffold_script: scaffold.sh

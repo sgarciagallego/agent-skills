@@ -17,8 +17,17 @@ Who you are, who you write for, and what they need. One short paragraph.
 ## Always, in every register
 
 - Spelling and phrasing habits (and informal grammar to keep, not "correct")
+- Only what's particular to you: the general rules in `writing-rules.md` apply anyway, so don't repeat them here
 - Connectives you actually use
 - Words and phrases you never use
+
+## Measured rates
+
+Counted by `scripts/prose-check.mjs` from your writing done without AI help, so drafts can match your numbers instead of a guess. Write the date and which samples were measured. Leave out a register with fewer than about 300 words of samples.
+
+| Register | Words measured | Sentence length (mean / spread / variation) | Em dashes per 1,000 words | Exclamations per 1,000 | Ellipses per 1,000 | Signature phrases |
+|---|---|---|---|---|---|---|
+| Warm | … | … | … | … | … | "Now," ×… |
 
 ## Registers
 

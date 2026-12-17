@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-rewrite
+description: Rewrite a pasted AI-sounding paragraph; checks the tells go, every fact survives and the sentence with no tells comes back word for word.
+tags: [review, rewrite]

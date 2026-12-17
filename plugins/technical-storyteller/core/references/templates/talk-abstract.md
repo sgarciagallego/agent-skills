@@ -4,7 +4,7 @@
 
 ## Structure
 
-1. **Title:** clear, specific and a little intriguing. Most titles run 40–60 characters. "Why your rich text breaks in React Server Components" beats "The future of content".
+1. **Title:** clear, specific and a little intriguing. Most titles run 40–60 characters. "Why your search results disagree with your database" beats "The future of content".
 2. **Abstract:** an inverted pyramid of one or two paragraphs, about 150–300 words unless the CFP sets a limit.
    - Open with the audience's problem, or a short real anecdote.
    - The specific angle or finding.

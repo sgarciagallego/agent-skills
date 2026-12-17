@@ -10,12 +10,12 @@
 
 ## Structure
 
-1. **Title** naming the technology and the outcome ("How to build an RSS feed in Next.js 14"). Avoid "Ultimate guide", "Mastering", "Everything you need to know".
+1. **Title** naming the technology and the outcome ("How to add full-text search to a Django site"). Avoid "Ultimate guide", "Mastering", "Everything you need to know".
 2. **Opening.** The writer's personal reason this matters (warm register), then what the post builds, within the first few short paragraphs.
 3. **Prerequisites:** tools with versions, accounts and time needed. Keep it brief for a small tutorial.
 4. **The end result early:** a screenshot, live link or finished snippet.
-5. **Steps,** under sentence-case H2s named for what they do ("Creating a sitemap with dynamic content"). Each step has runnable code, what changed and why, and what the reader should see.
-6. **Gotchas:** a section named for its content ("Gotchas I hit"), not "Tips". It includes the exact error text, the cause and the fix.
+5. **Steps,** under sentence-case H2s named for what they do ("Indexing posts when they're saved"). Each step has runnable code, what changed and why, and what the reader should see.
+6. **Gotchas:** a section named for its content ("Problems with special characters"), not "Tips". It includes the exact error text, the cause and the fix.
 7. **Close:** a short recap, the writer's own take on when to use this, a link to the repo, and a sign-off.
 
 ## Code samples
@@ -32,7 +32,7 @@
 ## Checklist
 
 - [ ] Every step was run; outputs come from a real run.
-- [ ] Versions are stated ("Next.js 16.1, App Router").
+- [ ] Versions are stated ("Django 5.1, PostgreSQL 16").
 - [ ] The companion repo matches the post.
 - [ ] No minimisers in the instructions themselves ("just run…"). Casual asides are fine.
 - [ ] The title is about 50–60 characters and the description about 150–160 (see `../seo.md`).

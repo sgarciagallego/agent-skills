@@ -11,6 +11,12 @@ locale: en-GB
 
 A front-end developer writing tutorials for other developers.
 
+## Measured rates
+
+| Register | Words measured | Sentence length (mean / spread / variation) | Exclamations per 1,000 | Signature phrases |
+|---|---|---|---|---|
+| Warm | 1,200 | 14 / 9 / 0.64 | 4 | "Right," ×3 (about 1 per 400 words) |
+
 ## Registers
 
 ### Warm

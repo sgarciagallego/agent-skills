@@ -6,7 +6,7 @@
 
 - `<title>` about 50–60 characters: identifying words first, site name once at the end. The H1 matches the title.
 - Meta description about 150–160 characters, with the point in the first 120.
-- Title shape by page type: tutorial names what you build; how-to starts with a bare verb ("Render Storyblok rich text in RSC"); troubleshooting uses the exact error string.
+- Title shape by page type: tutorial names what you build; how-to starts with a bare verb ("Add search to a Django site"); troubleshooting uses the exact error string.
 - Use the words readers search with (from search console, issues, questions), not guesses.
 - Slugs: lowercase, hyphenated, named for the task. A moved page gets a redirect.
 - Blog posts: main keyword in the title, the first paragraph and one H2. Link to primary sources (MDN, RFCs, official docs) through the body. Under about 800 words reads as thin for a tutorial.
@@ -15,7 +15,7 @@
 
 - Make a heading the question, with a self-contained 40–55-word answer directly under it.
 - Numbered lists for steps, tables for comparisons, exact error strings in code spans.
-- Each section makes sense quoted on its own: "Storyblok preview tokens are read-only", not "They are read-only".
+- Each section makes sense quoted on its own: "Preview tokens are read-only", not "They are read-only".
 - Keep values in text, never only in images. One task per page.
 - `llms.txt` is optional.
 

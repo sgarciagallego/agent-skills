@@ -1,5 +1,7 @@
 # Routing: kind of piece → template and register
 
+<!-- scripts/build.mjs also copies this table into the write and review SKILL.md files. Edit it here, then run the build. -->
+
 Pick one row. If two fit, ask which one the user means. Each register is a default, and the voice profile can change it. Template paths are relative to this `references/` folder.
 
 | Kind of piece | Template | Register |
@@ -33,6 +35,8 @@ Use the first of these that exists:
 2. For the user: `$XDG_CONFIG_HOME/technical-storyteller/voice-profile.md` (by default `~/.config/technical-storyteller/voice-profile.md`), then `~/.claude/technical-storyteller/voice-profile.md`
 
 If one exists, it beats the generic voice guidance: its registers, its samples and its `# Template notes`. A writing sample the user gives in the conversation beats the profile. The order of strength is: a sample in the conversation, then the profile's template note, then the profile, then the template, then `writing-rules.md`.
+
+The writer's voice samples live in `voice-samples.md` in the same folder as the profile you found. Read that one only; samples from a different folder belong to a different voice.
 
 If you can't read files outside the project, ask the user to paste their profile.
 

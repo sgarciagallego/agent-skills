@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: voice-profile-applied
-description: A project voice profile exists; checks the draft uses its locale and markers.
+description: A project voice profile exists; checks the draft uses its locale and markers at the measured rate, without inventing the writer's reasons.
 tags: [write, profile]
 context:
   scaffold_script: scaffold.sh

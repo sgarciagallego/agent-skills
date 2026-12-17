@@ -35,9 +35,9 @@ const check = args.includes('--check');
 // ".md". A name ending in "/*" takes every file in that folder. Every skill
 // gets every file in core/scripts/, if there is one.
 const REFERENCES = {
-	'technical-storyteller-write': ['routing', 'writing-rules', 'ai-tells', 'seo', 'sources', 'voice-profile.template', 'templates/*'],
+	'technical-storyteller-write': ['routing', 'writing-rules', 'ai-tells', 'seo', 'sources', 'voice-profile.template', 'voice-samples.template', 'templates/*'],
 	'technical-storyteller-review': ['routing', 'writing-rules', 'ai-tells', 'tells-refresh', 'sources', 'templates/*'],
-	'technical-storyteller-profile': ['writing-rules', 'ai-tells', 'voice-profile.template'],
+	'technical-storyteller-profile': ['writing-rules', 'ai-tells', 'voice-profile.template', 'voice-samples.template'],
 };
 
 const expand = name =>
@@ -120,6 +120,33 @@ for (const [skill, references] of Object.entries(REFERENCES)) {
 
 	prune(path.join(dir, 'references'), referenceFiles);
 	prune(path.join(dir, 'scripts'), scripts);
+}
+
+// The routing table from core/references/routing.md goes into these skills' SKILL.md
+// between <!-- routing:start --> and <!-- routing:end -->, so each template is linked
+// one level from SKILL.md, as the Agent Skills best practices ask.
+const ROUTING = ['technical-storyteller-write', 'technical-storyteller-review'];
+const routingTable = read(path.join(root, 'core/references/routing.md'))
+	.match(/^\| Kind of piece[\s\S]*?(?=\n\n)/m)[0]
+	.replace(/`((?:templates\/)?[\w.-]+\.md)`/g, '`references/$1`');
+
+for (const skill of ROUTING) {
+	const file = path.join(root, 'skills', skill, 'SKILL.md');
+	const text = read(file);
+	const block = /<!-- routing:start[^>]*-->[\s\S]*?<!-- routing:end -->/;
+
+	if (!block.test(text)) {
+		errors.push(`${rel(file)}: missing <!-- routing:start --> and <!-- routing:end --> markers`);
+		continue;
+	}
+
+	// Rows whose file this skill doesn't ship (SEO in review) are left out.
+	const table = routingTable
+		.split('\n')
+		.filter(row => !/`(references\/[\w./-]+)`/.test(row) || fs.existsSync(path.join(root, 'skills', skill, row.match(/`(references\/[\w./-]+)`/)[1])))
+		.join('\n');
+
+	sync(file, text.replace(block, `<!-- routing:start: generated from core/references/routing.md by scripts/build.mjs -->\n\n${table}\n\n<!-- routing:end -->`));
 }
 
 // Agent Skills spec: https://agentskills.io/specification

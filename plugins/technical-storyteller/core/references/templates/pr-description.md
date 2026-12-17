@@ -4,7 +4,7 @@
 
 ## PR description
 
-- **First line:** a short imperative summary that makes sense on its own: "Strip inline styles from rich text before render". Not "Fix bug" or "Phase 1". If the repo uses Conventional Commits, use its prefix (`fix:`, `feat:`).
+- **First line:** a short imperative summary that makes sense on its own: "Retry failed webhook deliveries with backoff". Not "Fix bug" or "Phase 1". If the repo uses Conventional Commits, use its prefix (`fix:`, `feat:`).
 - **Body:** what changed and **why**: the problem, why this approach, the shortcomings and the alternatives rejected. Link issues and design docs, but don't rely on links alone.
 - **How it was tested,** and screenshots for UI changes.
 - **Anything the reviewer should look at first,** and any follow-ups.
