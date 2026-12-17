@@ -11,9 +11,9 @@ The skills have no voice of their own. Your voice comes from a profile built fro
 ## ✨ Features
 
 - **Your message, delivered.** You tell it what you want to say, and the assistant builds the piece around that. Every key point you give reaches the finished piece, in your order unless the reader needs something explained first. It explains terms your reader may not know, adds examples and steps where they help understanding, and checks that a reader could explain your point back after one read.
-- **No signs of AI writing.** Every draft is checked twice against a catalogue distilled from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) field guide and the [humanizer](https://github.com/blader/humanizer) plugin, sorted by model era: inflated significance, not-X-but-Y contrasts, forced triads, trailing "-ing" phrases, chatbot residue and more. It also lists the signs of human writing to keep, so real quirks don't get sanded off.
+- **No signs of AI writing.** Every draft is checked twice against a catalogue distilled from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) field guide and the [humanizer](https://github.com/blader/humanizer) plugin, ranked by strength: inflated significance, not-X-but-Y contrasts, forced triads, trailing "-ing" phrases, chatbot residue and more. It checks rhythm as well as words, because removing tell words tends to leave prose with an even, metronome beat that reads as AI too. It also lists the signs of human writing to keep, so real quirks don't get sanded off.
 - **The right template for the piece.** The assistant classifies what you're writing and loads a template built on a recognised source: [Diátaxis](https://diataxis.fr/) for tutorials and explainers, STAR for interview answers, UK careers guidance for CVs and cover letters, [Keep a Changelog](https://keepachangelog.com/) and SemVer, Nygard's ADRs, Google design docs and the Rust RFC template, [Make a README](https://www.makeareadme.com/), Google's CL-description guidance, Conventional Comments and Sessionize for talk abstracts.
-- **Your voice, not a generic one.** A voice profile records your openers, transitions, punctuation habits, sign-offs and the corrections you keep making, quoting your own writing. Each kind of piece gets a register: warm for blog posts, tight for case studies and CVs, spoken for interview answers, neutral for docs.
+- **Your voice, not a generic one.** A voice profile records your openers, transitions, punctuation habits, sign-offs and the corrections you keep making, quoting your own writing. It measures your sentence-length variation and how often you use each habit, so drafts stay at your rate, and it keeps a few longer passages of your writing for the assistant to read before drafting, because real examples teach a style better than any description. When you edit a draft, the assistant can offer your corrections as additions to the profile. Each kind of piece gets a register: warm for blog posts, tight for case studies and CVs, spoken for interview answers, neutral for docs.
 - **Nothing made up.** Opinions, anecdotes, numbers and dates come from you or a real source. When one is missing, the assistant asks, or leaves a visible `[TODO]`.
 
 ## 🎯 Is it for you?
@@ -33,9 +33,11 @@ The skills have no voice of their own. Your voice comes from a profile built fro
 
 | Skill | Use it for |
 |---|---|
-| [`technical-storyteller-write`](skills/technical-storyteller-write/SKILL.md) | New pieces: classify, brief, template, draft, remove AI tells twice, self-audit |
-| [`technical-storyteller-review`](skills/technical-storyteller-review/SKILL.md) | Existing text: report the tells and voice drift, then rewrite if asked |
+| [`technical-storyteller-write`](skills/technical-storyteller-write/SKILL.md) | New pieces: classify, brief, template, draft, remove AI tells twice (with an optional checker script), self-audit |
+| [`technical-storyteller-review`](skills/technical-storyteller-review/SKILL.md) | Existing text: report the tells and voice drift, then rewrite with the smallest change if asked |
 | [`technical-storyteller-profile`](skills/technical-storyteller-profile/SKILL.md) | Building or updating your voice profile from your own writing |
+
+Also using [humanizer](https://github.com/blader/humanizer)? Both plugins answer requests like "humanize this", so your assistant may pick either one. Name the skill you want ("use technical-storyteller-review"), or add a line to your assistant's instructions file (such as `CLAUDE.md` or `AGENTS.md`) saying which one to use for your writing. The two also differ on one rule: since version 4.0.0, humanizer may add a fact it believes is true to make text more specific, but these skills never add facts you didn't give.
 
 ## 📦 Installation
 

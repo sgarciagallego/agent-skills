@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-human-passage
+description: Review a passage a person wrote in 2015, long before AI writing tools (Kate Garklavs, "A day in the life of an 18F content designer", public domain); checks the skill doesn't call it AI or flag its human quirks. Plain Claude passes this too, so it guards against over-flagging rather than measuring a gain.
+tags: [review, false-positive]

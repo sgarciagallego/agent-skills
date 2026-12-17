@@ -8,6 +8,7 @@ Every external source the references draw on, for credit and for checking again 
 
 - Wikipedia, "Wikipedia:Signs of AI writing" (WP:AISIGNS): https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
 - blader, `humanizer` Claude plugin, v5.0.0 (MIT): https://github.com/blader/humanizer
+- itsryanlenk, "Blind study: the rewrite pass wins 16/16 on quality, and does not move AI detection", humanizer issue #229 (2026): https://github.com/blader/humanizer/issues/229
 
 ## How AI detectors work
 
@@ -16,6 +17,13 @@ Every external source the references draw on, for credit and for checking again 
 - Tufts, Zhao and Li, "A Practical Examination of AI-Generated Text Detectors for Large Language Models": https://arxiv.org/html/2412.05139v3
 - Pangram, "DAMAGE: Detecting Adversarially Modified AI Generated Text": https://arxiv.org/html/2501.03437v1
 - Stanford HAI, "AI-Detectors Biased Against Non-Native English Writers": https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers
+
+## Imitating a writer's style
+
+- "Catch Me If You Can? Not Yet: LLMs Still Struggle to Imitate the Implicit Writing Styles of Everyday Authors" (2025): https://arxiv.org/abs/2509.14543 (examples beat zero-shot; little gained past 4 or 5)
+- "How Well Do LLMs Imitate Human Writing Style?" (2025): https://arxiv.org/abs/2509.24930 (statistical style summaries alone weren't enough)
+- Randomised study of essays written with and without AI help, finding that LLM edits change both the style and the argument (2025): https://arxiv.org/abs/2502.11266
+- USC Dornsife, "AI may be making us think and write more alike": https://dornsife.usc.edu/news/stories/ai-may-be-making-us-think-and-write-more-alike/
 
 ## Templates and best practice
 

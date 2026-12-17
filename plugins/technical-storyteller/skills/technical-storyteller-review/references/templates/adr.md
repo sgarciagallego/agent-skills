@@ -8,7 +8,7 @@ Record one architecturally significant decision per ADR: one that affects struct
 
 ## Sections
 
-1. **Title:** "ADR 7: Use Storyblok CLI v4 type generation". A short noun phrase.
+1. **Title:** "ADR 7: Generate API clients from the OpenAPI spec". A short noun phrase.
 2. **Status:** proposed, accepted, deprecated, or superseded by ADR N (linked).
 3. **Context:** the forces at play, stated in a value-neutral way: technical, project and team constraints.
 4. **Decision:** in full sentences and the active voice: "We will…".

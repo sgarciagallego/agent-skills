@@ -30,4 +30,4 @@ Aim for about 1.5–2 minutes spoken (roughly 200–300 words). Use examples fro
 
 ## Voice notes
 
-Spoken register. Honest reflection ("it turned out to be half right") is exactly what interviewers trust. The profile's `## star-answer` template note, if it has one, wins.
+Spoken register. Honest reflection ("I'd test that assumption first next time") is exactly what interviewers trust. The profile's `## star-answer` template note, if it has one, wins.

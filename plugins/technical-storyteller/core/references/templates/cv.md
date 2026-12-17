@@ -15,7 +15,7 @@
 
 - Tailor it to the job advert: mirror its keywords where they're true.
 - Two pages at most. One clear font at 11pt or larger, consistent styling.
-- Start each line with a verb and give a result where the writer has one ("Co-led a site build on Next.js and Storyblok; it went live in March 2025").
+- Start each line with a verb and give a result where the writer has one ("Co-led the rebuild of a booking system; it went live two weeks early").
 - Copy the writer marks as pre-approved (e.g. from their website) is reused as it is.
 - If the job spec asks for something the writer hasn't shown, **flag it to them**; don't write it in.
 

@@ -14,7 +14,7 @@ A one-page sheet of prompts for the interview. It isn't a script: bullet fragmen
 4. **"Tell me about yourself":** a 60–90 second outline (now → past → why here).
 5. **Story bank:** three to five STAR stories, each one line per letter and tagged with the themes it can answer (leadership, conflict, failure, impact, learning). Pick stories that cover the company's values and the advert's must-haves.
 6. **The big three:** "Tell me about yourself", "your most impactful project", "a time you resolved a conflict". Point each one at a story in the bank.
-7. **Technical refreshers:** only the topics the advert names (e.g. RSC caching, accessibility testing, Storyblok modelling), a line each.
+7. **Technical refreshers:** only the topics the advert names (e.g. database indexing, accessibility testing, caching), a line each.
 8. **Questions to ask them:** three to five real ones (team, how they ship, what success looks like at six months).
 9. **Logistics:** links, salary expectations if asked, notice period.
 
