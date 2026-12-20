@@ -33,6 +33,8 @@ Every external source the references draw on, for credit and for checking again 
 - National Careers Service, the STAR method: https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method
 - National Careers Service, CV sections: https://nationalcareers.service.gov.uk/careers-advice/cv-sections
 - National Careers Service, covering letter: https://nationalcareers.service.gov.uk/careers-advice/covering-letter
+- MIT Career Advising and Professional Development, how to write an effective cover letter: https://capd.mit.edu/resources/how-to-write-an-effective-cover-letter/
+- Newcastle University Careers Service, cover letters: https://www.ncl.ac.uk/careers/making-applications/applications/cover-letters/
 - Tech Interview Handbook, behavioural interviews: https://www.techinterviewhandbook.org/behavioral-interview/
 - Keep a Changelog 1.1.0: https://keepachangelog.com/en/1.1.0/
 - Semantic Versioning 2.0.0: https://semver.org/
