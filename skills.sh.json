@@ -2,6 +2,7 @@
 	"$schema": "https://skills.sh/schemas/skills.sh.schema.json",
 	"paths": [
 		"./plugins/lightweight-webmaster/skills",
-		"./plugins/technical-storyteller/skills"
+		"./plugins/technical-storyteller/skills",
+		"./plugins/prompt-writer/skills"
 	]
 }

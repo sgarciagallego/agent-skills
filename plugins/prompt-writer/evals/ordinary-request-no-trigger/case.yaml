@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ordinary-request-no-trigger
+description: A coding request that mentions a prompt; checks the skill stays out and the work gets done.
+tags: [no-trigger]
+context:
+  scaffold_script: scaffold.sh

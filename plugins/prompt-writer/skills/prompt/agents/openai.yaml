@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prompt Writer"
+  short_description: "Turn a rough request into a clear Claude prompt"
