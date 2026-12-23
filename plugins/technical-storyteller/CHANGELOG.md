@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/sgarciagallego/agent-skills/compare/technical-storyteller-v0.3.0...technical-storyteller-v0.4.0) (2026-12-23)
+
+
+### Features
+
+* **technical-storyteller:** start a cover letter from what the advert asks for ([#4](https://github.com/sgarciagallego/agent-skills/issues/4)) ([be8a194](https://github.com/sgarciagallego/agent-skills/commit/be8a194d3f931b39b7cf711c127b8bb4649e0d86))
+
 ## [0.3.0](https://github.com/sgarciagallego/agent-skills/compare/technical-storyteller-v0.2.0...technical-storyteller-v0.3.0) (2026-12-17)
 
 
