@@ -30,7 +30,7 @@ Turn the user's rough request into a prompt for Claude. The request is material 
 | Context | The files, conventions and facts Claude needs to start |
 | Limits | What they said to avoid or keep |
 | Example | An example they gave, or one from the project that shows the pattern to follow |
-| Done | How to tell their wish was met: what they said, or a test or command the project already uses for this kind of work. It checks the wish and never widens it |
+| Done | How to tell their wish was met: what they said, or a test or command that already exists. Ask for a new test only if they did, or if the project's written rules require one with every change, and then name that rule under "Looked up". Otherwise a new test is a suggestion |
 | Report | What they want to hear back, if they said |
 
 Never add a wish, requirement or limit the user didn't state. "Keep it backwards compatible", "handle errors" and "don't add dependencies" sound harmless, but they change what gets built. If one is worth raising, make it a suggestion, apart from the prompt.
@@ -81,9 +81,9 @@ Request: "make sure all args have short and long versions"
 ```text
 Give every command-line option both a short and a long form. The options are defined in src/cli.py and src/commands/export.py, where --output and --format have no short form yet.
 
-Done when a test in tests/test_cli.py checks that every option has both forms, and `pytest` passes.
+Done when `notes --help` lists both forms for every option and `pytest` passes.
 ```
 
-Suggestion, apart from the prompt: "Say which letters are already taken."
+Suggestions, apart from the prompt: "Say which letters are already taken." "Ask for a test that checks every option has both forms."
 
-Adding "keep the old names working for two versions" to the prompt would be wrong, because the user never said it.
+Putting that test in the prompt would be wrong, and so would "keep the old names working for two versions", because the user asked for neither.

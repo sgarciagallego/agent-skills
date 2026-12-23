@@ -9,7 +9,7 @@ An agent skill that turns a rough request into a clear prompt for Claude. It fol
 ## ✨ Features
 
 - **Your meaning, kept.** It sorts your words into the parts a good prompt has: goal, reason, context, limits, example, what counts as done and what to report back. It uses only the parts your request needs, so a small request gets a small prompt.
-- **Nothing invented.** It fills gaps with facts it has looked up in your project, such as file names, conventions and the command that runs the tests. A wish or limit you didn't state never goes into the prompt. If one is worth raising, you see it as a suggestion, apart from the prompt.
+- **Nothing invented.** It fills gaps with facts it has looked up in your project, such as file names, conventions and the command that runs the tests. A wish or limit you didn't state never goes into the prompt. If one is worth raising, you see it as a suggestion, apart from the prompt. That includes new tests, unless you asked for them or your project's written rules require them.
 - **The current guide.** Each time it runs, it reads Anthropic's general guide and the page for the model your prompt is for. Offline, it uses a short bundled summary, and tells you so with the date it was checked.
 - **Few questions.** It asks two at most, and only when your answer would change the prompt.
 - **Good prompts left alone.** If your prompt is already clear, it says so and doesn't rewrite it.
@@ -142,13 +142,30 @@ Is this a good prompt? <your prompt>
 
 It stays out of ordinary requests: "make the export faster" on its own gets you a faster export, not a prompt.
 
-You see your own words, then the prompt, then what it looked up and any suggestions. For the first request above, in a small command-line project, the prompt was:
+You see your own words, then the prompt, then what it looked up and any suggestions. For the first request above, in a small command-line project, the reply was:
+
+````markdown
+**Your request**
+
+> make sure all args have short and long versions
+
+**Prompt**
 
 ```text
-Give every command-line option in notes_cli.py both a short and a long form. --tag and --limit have no short form, and -r has no long form (it stores to "reverse").
+Make sure every command-line option in notes_cli.py has both a short and a long form. The options are defined in parser(): --tag and --limit have no short form, and -r (stored as `reverse`) has no long form.
 
-Done when a test in tests/test_cli.py checks that every option has both forms, and `python -m unittest discover tests` passes.
+Done when `python notes_cli.py --help` shows both forms for every option and `python -m unittest discover tests` passes.
 ```
+
+**Looked up:** `notes_cli.py`, `tests/test_cli.py`, `README.md` (for the test command), Anthropic's general prompting guide and its Claude Sonnet 5.6 page
+
+**Suggestions, not in the prompt**
+
+- Name the new forms if you care which they are, e.g. `-t`, `-l` and `--reverse`.
+- Ask for a test that checks every option has both forms. The current test only checks the `--file` default.
+
+Run it, change it or copy it?
+````
 
 Then run it, ask for a change or copy it.
 
@@ -179,7 +196,7 @@ The cases in `evals/` run each task with and without the plugin and score both. 
 claude plugin eval . --allow-tools Write Edit WebFetch --scaffold --model sonnet --judge-model sonnet --runs 1 --no-publish
 ```
 
-The first run (2026-12-23, Claude Code, Sonnet 5.6, one run per arm, $1.25) put the plugin ahead on two of the five cases. The password row comes from a re-run the same day, after a fix to the skill and to its grader ($0.13):
+The first run (2026-12-23, Claude Code, Sonnet 5.6, one run per arm, $1.25) put the plugin ahead on two of the five cases. Three rows come from re-runs the same day, each after a change to the skill: the password row ($0.13), and the vague and rambling rows ($0.61):
 
 | Case | With | Without | Δ |
 |---|---|---|---|
@@ -193,7 +210,9 @@ One run per arm is a small sample, so treat the differences as a sign, not a mea
 
 The gain is in what stays out of the prompt. Without the plugin, Claude kept all four wishes in the rambling request too, and never repeated the password. But in all three cases with a rough request it added requirements the user hadn't stated. It also leaves a good prompt alone and does ordinary coding work without help, so those two cases only guard against the plugin getting in the way.
 
-In the first run, both arms scored 0.33 on the password case. The skill judged the request clear enough to leave alone, so it never gave a copy without the password. It now does. The grader had also insisted on a placeholder, and now accepts a prompt that says where the password will come from.
+In the first run, both arms scored 0.33 on the password case. The skill judged the request clear enough to leave alone, so it never gave a copy without the password. It now does. One of its graders had also insisted on a placeholder, and now accepts a prompt that says where the password will come from.
+
+The vague and rambling requests ran again after the skill stopped putting new tests in a prompt unless you or your project's rules ask for them. The rambling case's grader had allowed new tests, and now fails a prompt that asks for one. Both scores came out the same as in the first run.
 
 In these runs Claude couldn't read the whole general guide, so the prompts lean partly on the bundled summary.
 
