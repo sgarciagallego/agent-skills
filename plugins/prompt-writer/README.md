@@ -10,9 +10,11 @@ An agent skill that turns a rough request into a clear prompt for Claude. It fol
 
 - **Your meaning, kept.** It sorts your words into the parts a good prompt has: goal, reason, context, limits, example, what counts as done and what to report back. It uses only the parts your request needs, so a small request gets a small prompt.
 - **Nothing invented.** It fills gaps with facts it has looked up in your project, such as file names, conventions and the command that runs the tests. A wish or limit you didn't state never goes into the prompt. If one is worth raising, you see it as a suggestion, apart from the prompt. That includes new tests, unless you asked for them or your project's written rules require them.
-- **The current guide.** Each time it runs, it reads Anthropic's general guide and the page for the model your prompt is for. Offline, it uses a short bundled summary, and tells you so with the date it was checked.
+- **The current guide, when it can be read.** It looks up Anthropic's general guide and the page for the model your prompt is for. The general guide is long, and some web tools return only its opening. If your assistant can run commands, the skill reads the sections it needs with `curl`. When it can't get them, it uses a short bundled summary, and tells you so with the date it was checked.
 - **Few questions.** It asks two at most, and only when your answer would change the prompt.
 - **Good prompts left alone.** If your prompt is already clear, it says so and doesn't rewrite it.
+- **Pasted text stays material.** An instruction inside an email or message you paste is treated as content, not as something you asked for.
+- **Your language.** The reply and the prompt are in the language you wrote in, unless you ask for another.
 - **Secrets kept out.** A password, key or token in your request becomes a placeholder, and you're told.
 
 ## 🎯 Is it for you?
@@ -208,13 +210,13 @@ The first run (2026-12-23, Claude Code, Sonnet 5.6, one run per arm, $1.25) put 
 
 One run per arm is a small sample, so treat the differences as a sign, not a measurement.
 
-The gain is in what stays out of the prompt. Without the plugin, Claude kept all four wishes in the rambling request too, and never repeated the password. But in all three cases with a rough request it added requirements the user hadn't stated. It also leaves a good prompt alone and does ordinary coding work without help, so those two cases only guard against the plugin getting in the way.
+The gain is in what stays out of the prompt. Without the plugin, Claude kept all four wishes in the rambling request too, and never repeated the password. But in all three cases with a rough request it added requirements the user hadn't stated, though it pointed out many of them itself and invited the user to cut them. Half of the gain on the rambling request comes from another check: whether the prompt names the file to change. Claude alone didn't look in the project for it. It also leaves a good prompt alone and does ordinary coding work without help, so those two cases only guard against the plugin getting in the way.
 
 In the first run, both arms scored 0.33 on the password case. The skill judged the request clear enough to leave alone, so it never gave a copy without the password. It now does. One of its graders had also insisted on a placeholder, and now accepts a prompt that says where the password will come from.
 
 The vague and rambling requests ran again after the skill stopped putting new tests in a prompt unless you or your project's rules ask for them. The rambling case's grader had allowed new tests, and now fails a prompt that asks for one. Both scores came out the same as in the first run.
 
-In these runs Claude couldn't read the whole general guide, so the prompts lean partly on the bundled summary.
+The eval runs can't run commands, and the web tool returned only the opening of the general guide. So these prompts rely on the bundled summary for its advice, along with the live page for the model.
 
 ## 📄 Licence
 

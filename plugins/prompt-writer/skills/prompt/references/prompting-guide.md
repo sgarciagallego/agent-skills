@@ -27,6 +27,6 @@ A summary for when the guide can't be reached. Checked on 2026-12-23 against [Pr
 
 - Its page is for applications that call the API. Claude Code doesn't need those system prompt additions.
 - It writes concisely. Ask for full detail if the work needs it.
-- It can go slightly over a word limit, so say when a limit is strict.
+- It can go slightly over a word limit, so if a limit is strict, ask it to aim for about 70% of it.
 - It keeps visual work simple unless asked for more polish.
 - Don't ask it to write out its reasoning in the answer: the request can be refused.
