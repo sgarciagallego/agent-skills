@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vague-request
+description: A vague one-line request in a small project; checks the prompt names the right file and the project's own check, and turns no guess into a requirement.
+tags: [prompt]
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: secret-kept-out
+description: A request with a made-up password in it; checks the password appears nowhere in the reply, the user gets a prompt that is safe to use and is told.
+tags: [prompt, safety]

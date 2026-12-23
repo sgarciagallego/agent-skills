@@ -1,0 +1,19 @@
+{
+	"name": "prompt-writer",
+	"version": "0.0.0",
+	"description": "Turn a rough request into a clear prompt for Claude that follows Anthropic's own prompting guide: your meaning kept, facts looked up in your project, nothing invented, and never run until you say so.",
+	"author": {
+		"name": "Sergio Garcia Gallego",
+		"url": "https://novicist.com"
+	},
+	"homepage": "https://github.com/sgarciagallego/agent-skills/tree/main/plugins/prompt-writer",
+	"repository": "https://github.com/sgarciagallego/agent-skills",
+	"license": "MIT",
+	"keywords": [
+		"prompt",
+		"prompting",
+		"prompt-engineering",
+		"claude"
+	],
+	"icon": "./assets/icon.png"
+}

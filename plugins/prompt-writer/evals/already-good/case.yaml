@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: already-good
+description: A prompt that already says what, where and when it is done; checks it is left alone instead of rewritten.
+tags: [prompt, false-positive]

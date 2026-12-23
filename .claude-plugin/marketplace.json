@@ -16,6 +16,11 @@
 			"name": "technical-storyteller",
 			"source": "./plugins/technical-storyteller",
 			"description": "Turn your outline, notes or summary into technical and professional writing that gets your message across, in your own voice, free of AI tells and shaped by a best-practice template."
+		},
+		{
+			"name": "prompt-writer",
+			"source": "./plugins/prompt-writer",
+			"description": "Turn a rough request into a clear prompt for Claude that follows Anthropic's own prompting guide, with your meaning kept and nothing invented."
 		}
 	]
 }

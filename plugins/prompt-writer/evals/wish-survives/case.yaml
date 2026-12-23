@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: wish-survives
+description: A rambling request with four clear wishes; checks each one survives at full strength and no new limit joins them.
+tags: [prompt]
+context:
+  scaffold_script: scaffold.sh
