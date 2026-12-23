@@ -2,7 +2,7 @@
 	"$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
 	"name": "prompt-writer",
 	"version": "0.0.0",
-	"description": "Turn a rough request into a clear prompt for Claude that follows Anthropic's own prompting guide: your meaning kept, facts looked up in your project, nothing invented, and never run until you say so.",
+	"description": "Turn a rough request into a clear prompt for Claude that follows Anthropic's own prompting guide. It keeps your meaning, looks up facts in your project, aims to add nothing you didn't ask for, and waits for you before running anything.",
 	"author": {
 		"name": "Sergio Garcia Gallego",
 		"url": "https://novicist.com"

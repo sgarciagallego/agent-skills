@@ -9,7 +9,7 @@ An agent skill that turns a rough request into a clear prompt for Claude. It fol
 ## ✨ Features
 
 - **Your meaning, kept.** It sorts your words into the parts a good prompt has: goal, reason, context, limits, example, what counts as done and what to report back. It uses only the parts your request needs, so a small request gets a small prompt.
-- **Nothing invented.** It fills gaps with facts it has looked up in your project, such as file names, conventions and the command that runs the tests. A wish or limit you didn't state never goes into the prompt. If one is worth raising, you see it as a suggestion, apart from the prompt. That includes new tests, unless you asked for them or your project's written rules require them.
+- **Aims to add nothing you didn't ask for.** It fills gaps with facts it has looked up in your project, such as file names, conventions and the command that runs the tests. A wish or limit you didn't state belongs in the suggestions, apart from the prompt. It can still slip, so read the prompt before you run it. New tests are suggestions too, unless you asked for them or your project's written rules require them.
 - **The current guide, when it can be read.** It looks up Anthropic's general guide and the page for the model your prompt is for. The general guide is long, and some web tools return only its opening. If your assistant can run commands, the skill reads the sections it needs with `curl`. When it can't get them, it uses a short bundled summary, and tells you so with the date it was checked.
 - **Few questions.** It asks two at most, and only when your answer would change the prompt.
 - **Good prompts left alone.** If your prompt is already clear, it says so and doesn't rewrite it.

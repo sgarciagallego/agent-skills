@@ -20,7 +20,7 @@
 		{
 			"name": "prompt-writer",
 			"source": "./plugins/prompt-writer",
-			"description": "Turn a rough request into a clear prompt for Claude that follows Anthropic's own prompting guide, with your meaning kept and nothing invented."
+			"description": "Turn a rough request into a clear prompt for Claude that follows Anthropic's own prompting guide, keeps your meaning and aims to add nothing you didn't ask for."
 		}
 	]
 }
